@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doraemon Archive — Episode & Gadget Wiki</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            dora: {
+              blue: '#0095D9',
+              darkBlue: '#0077B3',
+              yellow: '#FFD100',
+              red: '#E60012',
+              pink: '#F472B6',
+              pinkDark: '#DB2777',
+              bg: '#F4F9FD',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base smooth scrolling and clean typography */
+    html, body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F4F9FD;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    /* Subtle polka-dot nostalgic background pattern */
+    .bg-dora-pattern {
+      background-image: radial-gradient(rgba(0, 149, 217, 0.08) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+    }
+
+    /* Anywhere Door Intro Animations */
+    .intro-overlay {
+      transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .intro-overlay.opening .door-leaf {
+      transform: perspective(1200px) rotateY(-108deg);
+    }
+    .intro-overlay.opening .intro-content-fade {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    .intro-overlay.hidden-intro {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(1.12);
+    }
+    .door-frame {
+      box-shadow: 0 25px 60px -15px rgba(219, 39, 119, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+    }
+    .door-leaf {
+      transform-origin: left center;
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: inset -6px 0 18px rgba(157, 23, 77, 0.25);
+    }
+    .door-glow:hover .door-frame {
+      box-shadow: 0 0 40px rgba(244, 114, 182, 0.75), 0 25px 60px -15px rgba(219, 39, 119, 0.5);
+    }
+    .intro-content-fade {
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    /* Subtle floating animation for splash elements */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    /* 3D Interactive Gadget Stage */
+    .stage-3d {
+      perspective: 1100px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .card-3d {
+      transform-style: preserve-3d;
+      will-change: transform;
+      position: relative;
+    }
+    .layer-float-sm {
+      transform: translateZ(26px);
+    }
+    .layer-float-md {
+      transform: translateZ(52px);
+    }
+    .layer-float-lg {
+      transform: translateZ(78px);
+    }
+    .holo-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.5rem;
+      pointer-events: none;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.35) 0%,
+        rgba(255, 255, 255, 0.0) 35%,
+        rgba(0, 149, 217, 0.16) 65%,
+        rgba(255, 209, 0, 0.25) 100%
+      );
+      opacity: 0.85;
+      mix-blend-mode: overlay;
+    }
+
+    /* Custom sleek scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E8F3FB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #93C5E8;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0095D9;
+    }
+  </style>
+</head>
+<body class="bg-dora-pattern min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       1. ANIMATED INTRO / ANYWHERE DOOR SPLASH SCREEN
+       ========================================================= -->
+  <div id="introOverlay" class="intro-overlay fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-[#0095D9] via-[#0082C0] to-[#005B8A] px-4 py-8 text-white">
+    <!-- Top Skip Button -->
+    <button
+      id="skipIntroBtn"
+      class="absolute top-5 right-5 sm:top-7 sm:right-7 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-xs sm:text-sm font-semibold tracking-wide transition border border-white/25"
+    >
+      Skip Intro →
+    </button>
+
+    <div class="intro-content-fade flex flex-col items-center text-center max-w-lg w-full">
+      <!-- Stylized Doraemon Bell Badge -->
+      <div class="animate-float mb-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs font-semibold uppercase tracking-widest">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-dora-yellow shadow"></span>
+        Hindi Archive • English Indexed
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight mb-2 drop-shadow-sm">
+        Doraemon Archive
+      </h1>
+      <p class="text-sky-100 text-sm sm:text-base mb-8 max-w-sm">
+        Search classic episodes, explore plots, and spin iconic 22nd-century gadgets in interactive 3D.
+      </p>
+
+      <!-- Stylized Pink Anywhere Door -->
+      <button id="enterDoorBtn" class="door-glow group relative focus:outline-none mb-7 cursor-pointer" aria-label="Open Anywhere Door">
+        <div class="door-frame relative w-44 h-64 sm:w-52 sm:h-72 rounded-t-3xl rounded-b-lg bg-[#FCE7F3] p-2.5 border-4 border-[#DB2777] transition-all duration-300">
+          <!-- Inside portal revealed when door opens -->
+          <div class="w-full h-full rounded-t-2xl rounded-b-sm bg-gradient-to-b from-sky-200 via-white to-amber-100 flex flex-col items-center justify-center overflow-hidden">
+            <svg class="w-12 h-12 text-dora-blue animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 3" stroke-linecap="round" />
+            </svg>
+            <span class="mt-2 text-xs font-bold text-dora-blue tracking-wide uppercase">22nd Century</span>
+          </div>
+
+          <!-- Hinged Pink Door Leaf -->
+          <div class="door-leaf absolute inset-2.5 rounded-t-2xl rounded-b-sm bg-gradient-to-br from-[#F9A8D4] via-[#F472B6] to-[#EC4899] border-2 border-[#BE185D]/40 flex flex-col items-center justify-center">
+            <!-- Top Recessed Panel -->
+            <div class="w-28 sm:w-32 h-20 rounded-xl border-2 border-[#BE185D]/25 bg-white/10 mb-5"></div>
+            <!-- Bottom Recessed Panel -->
+            <div class="w-28 sm:w-32 h-20 rounded-xl border-2 border-[#BE185D]/25 bg-white/10"></div>
+            <!-- Golden Door Knob -->
+            <div class="absolute right-3.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-dora-yellow border-2 border-amber-600 shadow-md group-hover:scale-110 transition-transform"></div>
+          </div>
+        </div>
+      </button>
+
+      <!-- Enter Button -->
+      <button
+        id="enterArchiveCta"
+        class="px-8 py-3.5 rounded-full bg-dora-yellow hover:bg-amber-300 text-slate-900 font-extrabold text-sm sm:text-base shadow-xl shadow-sky-900/30 transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
+      >
+        <span>Open Anywhere Door / Enter Archive</span>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. TOP NAVIGATION BAR
+       ========================================================= -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-lg border-b border-sky-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3.5">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-2.5">
+          <div class="relative w-10 h-10 rounded-2xl bg-dora-blue flex items-center justify-center shadow-md shadow-sky-200">
+            <!-- Collar Red Strip -->
+            <span class="w-full h-1.5 bg-dora-red rounded-full absolute bottom-1.5"></span>
+            <!-- Tiny Bell SVG -->
+            <svg class="w-6 h-6 text-dora-yellow relative -top-0.5 drop-shadow" viewBox="0 0 32 32" fill="currentColor">
+              <circle cx="16" cy="15" r="10" stroke="#B45309" stroke-width="1.5" />
+              <rect x="7" y="13" width="18" height="3" rx="1.5" fill="#B45309" />
+              <circle cx="16" cy="20" r="2.2" fill="#78350F" />
+              <line x1="16" y1="22" x2="16" y2="25" stroke="#78350F" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-extrabold text-lg leading-tight text-slate-900">Doraemon Archive</h2>
+            <p class="text-[11px] font-semibold text-dora-blue uppercase tracking-wider">Episode & Gadget Wiki</p>
+          </div>
+        </div>
+
+        <!-- 3 Main Mode Tabs -->
+        <nav class="order-3 md:order-2 w-full md:w-auto flex items-center bg-sky-50 p-1 rounded-2xl border border-sky-100">
+          <button data-tab="episode" class="mode-tab flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-xl text-sm font-bold transition bg-dora-blue text-white shadow-sm">
+            Episodes
+          </button>
+          <button data-tab="special" class="mode-tab flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-xl text-sm font-bold transition text-slate-600 hover:text-dora-blue">
+            Specials
+          </button>
+          <button data-tab="movie" class="mode-tab flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-xl text-sm font-bold transition text-slate-600 hover:text-dora-blue">
+            Movies
+          </button>
+        </nav>
+
+        <!-- Utility Actions -->
+        <div class="order-2 md:order-3 flex items-center gap-2">
+          <!-- Load CSV / JSON -->
+          <button
+            id="openLoaderBtn"
+            class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs sm:text-sm font-bold transition flex items-center gap-1.5"
+            title="Upload or paste CSV/JSON rows to preview immediately"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 16V4m0 0L8 8m4-4l4 4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="hidden sm:inline">Load CSV / JSON</span>
+          </button>
+
+          <!-- Mute / Unmute Toggle -->
+          <button
+            id="soundToggleBtn"
+            class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition border border-slate-200"
+            title="Toggle chime sound"
+            aria-label="Toggle chime sound"
+          >
+            <svg id="soundOnIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <path d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" stroke-linecap="round" />
+            </svg>
+            <svg id="soundOffIcon" class="w-5 h-5 hidden text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <line x1="23" y1="9" x2="17" y2="15" stroke-linecap="round" />
+              <line x1="17" y1="9" x2="23" y2="15" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <!-- Reopen Intro Button -->
+          <button
+            id="reopenIntroBtn"
+            class="px-3 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 text-xs font-bold transition hidden sm:inline-flex items-center gap-1"
+            title="Replay Anywhere Door intro"
+          >
+            <span>Door Intro</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3. MAIN CONTENT AREA
+       ========================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Hero Search & Filter Banner -->
+    <section class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-sky-100 mb-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-5">
+        <div>
+          <h1 id="modeHeading" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+            Episodes Index
+          </h1>
+          <p id="modeSubheading" class="text-slate-500 text-sm sm:text-base mt-1">
+            Search by title, plot keywords, characters, tags, or gadget names.
+          </p>
+        </div>
+        <!-- Live Count Badge -->
+        <div class="inline-flex items-center gap-2 self-start lg:self-auto px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-xs font-bold text-dora-darkBlue">
+          <span class="w-2 h-2 rounded-full bg-dora-blue"></span>
+          <span id="resultCount">1 result found</span>
+        </div>
+      </div>
+
+      <!-- Instant Search Bar -->
+      <div class="relative mb-4">
+        <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" stroke-linecap="round" />
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder='Try searching "Sewashi", "drawer", "Bamboo Copter", or "Time Travel"...'
+          class="w-full pl-12 pr-28 py-3.5 rounded-2xl bg-slate-50 focus:bg-white border border-slate-200 focus:border-dora-blue focus:ring-4 focus:ring-sky-100 outline-none text-sm sm:text-base transition"
+        />
+        <button
+          id="clearFiltersBtn"
+          class="hidden absolute right-3 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition"
+        >
+          Reset
+        </button>
+      </div>
+
+      <!-- Clickable Filter Pills -->
+      <div class="flex flex-wrap items-center gap-2" id="tagFilterContainer">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Cards Grid -->
+    <section id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated dynamically by JS -->
+    </section>
+
+    <!-- Empty State Container -->
+    <section id="emptyState" class="hidden bg-white rounded-3xl p-10 text-center border-2 border-dashed border-sky-200 max-w-2xl mx-auto my-8">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-sky-50 flex items-center justify-center text-dora-blue">
+        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+        </svg>
+      </div>
+      <h3 id="emptyTitle" class="text-xl font-extrabold text-slate-900 mb-2">No specials indexed yet</h3>
+      <p id="emptyDesc" class="text-slate-500 text-sm sm:text-base mb-6">
+        Add rows with <code class="px-2 py-0.5 rounded bg-slate-100 text-dora-blue font-semibold">type=special</code> or <code class="px-2 py-0.5 rounded bg-slate-100 text-dora-blue font-semibold">type=movie</code> to your CSV/JSON to populate this tab.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button id="emptyUploadBtn" class="px-5 py-2.5 rounded-xl bg-dora-blue hover:bg-dora-darkBlue text-white font-bold text-sm transition shadow-md shadow-sky-200">
+          Preview CSV Upload
+        </button>
+        <button id="emptyResetBtn" class="hidden px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+          Clear Search & Filters
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="border-t border-sky-100 bg-white/70 py-5 px-4 text-center text-xs text-slate-500">
+    Doraemon Archive Prototype • Single-file HTML/CSS/JS • Data loaded locally in your browser.
+  </footer>
+
+  <!-- =========================================================
+       4. EPISODE DETAIL & 3D GADGET VIEWER MODAL
+       ========================================================= -->
+  <div id="detailModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full shadow-2xl overflow-hidden my-auto border border-sky-100">
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-r from-dora-blue to-sky-500 text-white px-6 py-5 flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="modalBadge" class="px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">Episode</span>
+            <span id="modalDuration" class="px-2.5 py-0.5 rounded-full bg-dora-yellow text-slate-900 text-xs font-extrabold">Full Episode Duration: 22:30</span>
+          </div>
+          <h3 id="modalTitle" class="text-xl sm:text-2xl font-black leading-snug">Season 1 • Episode 1 (Part 1)</h3>
+          <p id="modalAltTitle" class="text-sky-100 text-xs sm:text-sm mt-0.5 hidden"></p>
+        </div>
+        <button id="closeDetailModalBtn" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 transition shrink-0" aria-label="Close modal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-7 max-h-[82vh] overflow-y-auto space-y-6">
+        <!-- Plot Section -->
+        <div>
+          <h4 class="text-xs font-extrabold text-dora-blue uppercase tracking-wider mb-2">Episode Plot</h4>
+          <p id="modalPlot" class="text-slate-700 leading-relaxed text-sm sm:text-base bg-sky-50/70 p-4 rounded-2xl border border-sky-100"></p>
+        </div>
+
+        <!-- Optional Watch Link (ONLY shown if record has a non-empty watch_link) -->
+        <div id="modalWatchLinkContainer" class="hidden">
+          <a id="modalWatchLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-dora-red hover:bg-red-700 text-white font-bold text-sm transition shadow-md">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <span>Watch Episode</span>
+          </a>
+        </div>
+
+        <!-- Characters & Tags -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+            <h4 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-2.5">Characters</h4>
+            <div id="modalCharacters" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+            <h4 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-2.5">Tags</h4>
+            <div id="modalTags" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE 3D GADGET VIEWER -->
+        <div class="pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h4 class="text-sm font-black text-slate-900 flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-dora-yellow ring-2 ring-amber-400"></span>
+                Interactive 3D Gadget Viewer
+              </h4>
+              <p class="text-xs text-slate-500">Drag or swipe the holographic card to rotate it freely in 3D space.</p>
+            </div>
+            <!-- Viewer Controls -->
+            <div class="flex items-center gap-2">
+              <button id="autoSpinBtn" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-dora-darkBlue text-xs font-bold transition border border-sky-200">
+                Auto-Spin: Off
+              </button>
+              <button id="resetViewBtn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition border border-slate-200">
+                Reset View
+              </button>
+            </div>
+          </div>
+
+          <!-- Gadget Selector Pills -->
+          <div id="modalGadgetTabs" class="flex flex-wrap gap-2 mb-5"></div>
+
+          <!-- 3D Perspective Stage + Info -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-gradient-to-br from-slate-900 via-[#0C2D48] to-[#005B8A] rounded-3xl p-5 sm:p-7 text-white overflow-hidden relative">
+            <!-- Decorative glow -->
+            <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-dora-blue/30 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-dora-yellow/20 blur-3xl pointer-events-none"></div>
+
+            <!-- 3D Draggable Card -->
+            <div class="md:col-span-6 flex items-center justify-center stage-3d min-h-[260px] sm:min-h-[300px] cursor-grab active:cursor-grabbing" id="stage3d">
+              <div id="card3d" class="card-3d w-56 h-64 sm:w-64 sm:h-72 rounded-3xl bg-gradient-to-br from-sky-400 via-[#0095D9] to-indigo-700 border border-white/30 shadow-2xl flex flex-col items-center justify-center p-5 text-center">
+                <!-- Holographic Sheen Layer -->
+                <div class="holo-sheen" id="holoSheen"></div>
+
+                <!-- Floating SVG Gadget Icon Layer -->
+                <div class="layer-float-lg mb-3 drop-shadow-2xl" id="gadgetSvgContainer">
+                  <!-- Inline SVG rendered dynamically -->
+                </div>
+
+                <!-- Floating Title Layer -->
+                <p id="card3dTitle" class="layer-float-md text-lg font-black text-white drop-shadow-md">Bamboo Copter</p>
+                <span id="card3dBadge" class="layer-float-sm mt-1 px-2.5 py-0.5 rounded-full bg-dora-yellow text-slate-900 text-[10px] font-extrabold uppercase tracking-wider shadow">
+                  22nd Century Tech
+                </span>
+              </div>
+            </div>
+
+            <!-- Gadget Details Panel -->
+            <div class="md:col-span-6 relative z-10 space-y-4">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-sky-300">Featured Gadget</span>
+                <h5 id="viewerGadgetName" class="text-2xl sm:text-3xl font-black text-white mt-0.5">Bamboo Copter</h5>
+              </div>
+              <p id="viewerGadgetUse" class="text-sky-100 text-sm sm:text-base leading-relaxed">
+                Attaches to the head and allows the user to fly through the air.
+              </p>
+              <div class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-xs">
+                <span class="text-sky-300 font-semibold">Expected PNG file:</span>
+                <code id="viewerGadgetImg" class="text-dora-yellow font-mono font-bold">bamboo_copter.png</code>
+              </div>
+              <p class="text-[11px] text-sky-300/90 flex items-center gap-1.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" stroke-linecap="round" />
+                </svg>
+                <span>Tip: Hold and drag horizontally or vertically to inspect depth layers.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       5. DEVELOPER-FRIENDLY CSV / JSON LOADER MODAL
+       ========================================================= -->
+  <div id="loaderModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden border border-sky-100">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-lg">Load CSV / JSON Preview</h3>
+          <p class="text-xs text-slate-400">Import rows directly from Excel CSV (UTF-8) or JSON without editing code.</p>
+        </div>
+        <button id="closeLoaderModalBtn" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition" aria-label="Close loader">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <!-- Expected Columns Hint -->
+        <div class="p-3 rounded-2xl bg-sky-50 border border-sky-100 text-xs text-slate-700">
+          <span class="font-bold text-dora-darkBlue block mb-1">Supported CSV Columns:</span>
+          <code class="text-[11px] break-all">type, season, episode_no, title_hindi, title_english, duration_min, plot, tags, characters, gadget_name, gadget_use, gadget_img, part, watch_link</code>
+        </div>
+
+        <!-- File Upload Input -->
+        <label class="flex flex-col items-center justify-center p-5 rounded-2xl border-2 border-dashed border-sky-200 bg-sky-50/40 hover:bg-sky-50 cursor-pointer transition">
+          <svg class="w-8 h-8 text-dora-blue mb-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="text-sm font-bold text-slate-800">Click to upload a .csv or .json file</span>
+          <span class="text-xs text-slate-500 mt-0.5">Parsed 100% locally in your browser</span>
+          <input id="fileUploadInput" type="file" accept=".csv,.json,.txt" class="hidden" />
+        </label>
+
+        <!-- Or Paste Area -->
+        <div>
+          <label for="pasteDataInput" class="block text-xs font-bold text-slate-600 mb-1.5">Or paste CSV / TSV / JSON directly:</label>
+          <textarea
+            id="pasteDataInput"
+            rows="6"
+            placeholder='Paste Excel CSV/TSV rows (with header) or a JSON array...'
+            class="w-full p-3.5 rounded-2xl bg-slate-50 focus:bg-white border border-slate-200 focus:border-dora-blue focus:ring-4 focus:ring-sky-100 outline-none text-xs font-mono transition"
+          ></textarea>
+        </div>
+
+        <!-- Status Message -->
+        <div id="loaderStatus" class="hidden px-4 py-2.5 rounded-xl text-xs font-bold"></div>
+
+        <!-- Buttons -->
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+          <button id="cancelLoaderBtn" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+            Cancel
+          </button>
+          <button id="importDataBtn" class="px-5 py-2.5 rounded-xl bg-dora-blue hover:bg-dora-darkBlue text-white font-bold text-sm transition shadow-md shadow-sky-200">
+            Import & Preview
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       6. APPLICATION SCRIPT
+       ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // A. REAL INITIAL DATASET (S01E01-P1)
+    // ---------------------------------------------------------
+    const INITIAL_DATA = [
+      {
+        id: 'S01E01-P1',
+        type: 'episode',
+        season: 1,
+        episode_no: 1,
+        part: 1,
+        title_hindi: null,
+        title_english: null,
+        duration_min: '22:30',
+        plot: "Nobita is sleeping peacefully in his room when a mysterious voice comes from his study table drawer warning him that terrible things are about to happen to him. Suddenly, Doraemon jumps out of the drawer, startling Nobita. Sewashi, Nobita's great-great-grandson from the 22nd century, explains that their family ended up deep in poverty in the future because of Nobita's poor life choices, so he has sent Doraemon back in time to help him. Doraemon saves Nobita from Gian and Suneo, and Nobita later introduces Doraemon to his family.",
+        tags: ['Time Travel', 'First Meeting', 'Introduction', 'Classic', 'Gian & Suneo'],
+        characters: ['Doraemon', 'Sewashi', 'Nobita', 'Gian', 'Suneo', 'Shizuka', 'Jaiko', "Nobita's Mom", "Nobita's Dad"],
+        watch_link: '', // Empty => button is hidden
+        gadgets: [
+          {
+            name: 'Bamboo Copter',
+            use: 'Attaches to the head and allows the user to fly through the air.',
+            img: 'bamboo_copter.png'
+          },
+          {
+            name: 'Rock Hard Light',
+            use: 'Turns any object as hard as a rock.',
+            img: 'rock_hard_light.png'
+          }
+        ]
+      }
+    ];
+
+    // App State
+    let records = [...INITIAL_DATA];
+    let currentTab = 'episode';
+    let selectedTag = 'All';
+    let searchQuery = '';
+    let isMuted = false;
+
+    // ---------------------------------------------------------
+    // B. INLINE SVG GADGET ILLUSTRATIONS
+    // ---------------------------------------------------------
+    function getGadgetSVG(gadgetName) {
+      const lower = (gadgetName || '').toLowerCase();
+
+      if (lower.includes('bamboo') || lower.includes('copter')) {
+        return `
+          <svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+            <!-- Propeller Blades -->
+            <ellipse cx="32" cy="36" rx="28" ry="7" fill="#FFD100" stroke="#B45309" stroke-width="3"/>
+            <ellipse cx="88" cy="36" rx="28" ry="7" fill="#FFD100" stroke="#B45309" stroke-width="3"/>
+            <!-- Rotor Hub -->
+            <circle cx="60" cy="36" r="10" fill="#FDE047" stroke="#B45309" stroke-width="3"/>
+            <circle cx="60" cy="36" r="4" fill="#B45309"/>
+            <!-- Shaft -->
+            <rect x="55" y="46" width="10" height="44" rx="4" fill="#FACC15" stroke="#B45309" stroke-width="3"/>
+            <!-- Suction Base -->
+            <path d="M36 96C36 86 84 86 84 96C84 102 36 102 36 96Z" fill="#0095D9" stroke="#FFFFFF" stroke-width="3"/>
+            <!-- Motion Lines -->
+            <path d="M18 22H36M84 22H102" stroke="rgba(255,255,255,0.75)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+
+      if (lower.includes('rock') || lower.includes('light')) {
+        return `
+          <svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+            <!-- Beam glow -->
+            <path d="M74 44L114 22V86L74 64V44Z" fill="url(#rockBeam)" opacity="0.9"/>
+            <!-- Flashlight body -->
+            <rect x="16" y="40" width="46" height="28" rx="10" fill="#E60012" stroke="#FFFFFF" stroke-width="3"/>
+            <!-- Head -->
+            <path d="M58 34L74 30V78L58 74V34Z" fill="#FFD100" stroke="#FFFFFF" stroke-width="3"/>
+            <!-- Power button -->
+            <rect x="30" y="34" width="14" height="6" rx="3" fill="#FFD100"/>
+            <!-- Lens -->
+            <ellipse cx="74" cy="54" rx="4" ry="22" fill="#FFFBEB"/>
+            <!-- Stone crystal sparkle -->
+            <polygon points="94,44 100,52 94,62 86,56" fill="#CBD5E1" stroke="#FFFFFF" stroke-width="2"/>
+            <defs>
+              <linearGradient id="rockBeam" x1="74" y1="54" x2="114" y2="54" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FEF08A" stop-opacity="0.95"/>
+                <stop offset="1" stop-color="#FEF08A" stop-opacity="0.05"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        `;
+      }
+
+      // Default Future Gadget Icon
+      return `
+        <svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="38" fill="#FFD100" stroke="#FFFFFF" stroke-width="4"/>
+          <path d="M40 60H80M60 40V80" stroke="#0095D9" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="10" fill="#E60012"/>
+        </svg>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // C. HELPER: DISPLAY TITLE FALLBACK
+    // ---------------------------------------------------------
+    function getDisplayTitle(rec) {
+      const cleanEn = rec.title_english && String(rec.title_english).trim().toUpperCase() !== 'NA' ? String(rec.title_english).trim() : '';
+      const cleanHi = rec.title_hindi && String(rec.title_hindi).trim().toUpperCase() !== 'NA' ? String(rec.title_hindi).trim() : '';
+      if (cleanEn) return cleanEn;
+      if (cleanHi) return cleanHi;
+
+      const s = rec.season ? `Season ${rec.season}` : 'Season ?';
+      const e = rec.episode_no ? `Episode ${rec.episode_no}` : 'Episode ?';
+      const p = rec.part ? ` (Part ${rec.part})` : '';
+      return `${s} • ${e}${p}`;
+    }
+
+    function getShortCode(rec) {
+      const s = String(rec.season || 1).padStart(2, '0');
+      const e = String(rec.episode_no || 1).padStart(2, '0');
+      const p = rec.part ? `-P${rec.part}` : '';
+      return `S${s}E${e}${p}`;
+    }
+
+    // ---------------------------------------------------------
+    // D. WEB AUDIO CHIME (PLAYFUL ENTER SOUND)
+    // ---------------------------------------------------------
+    function playChime() {
+      if (isMuted) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.09);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + idx * 0.09 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.09 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.09);
+          osc.stop(ctx.currentTime + idx * 0.09 + 0.38);
+        });
+      } catch (err) {
+        console.warn('Web Audio unavailable:', err);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // E. INTRO / ANYWHERE DOOR CONTROLS
+    // ---------------------------------------------------------
+    const introOverlay = document.getElementById('introOverlay');
+    const enterDoorBtn = document.getElementById('enterDoorBtn');
+    const enterArchiveCta = document.getElementById('enterArchiveCta');
+    const skipIntroBtn = document.getElementById('skipIntroBtn');
+    const reopenIntroBtn = document.getElementById('reopenIntroBtn');
+
+    function openDoorAndEnter(withSound = true) {
+      if (withSound) playChime();
+      introOverlay.classList.add('opening');
+      setTimeout(() => {
+        introOverlay.classList.add('hidden-intro');
+      }, 650);
+    }
+
+    enterDoorBtn.addEventListener('click', () => openDoorAndEnter(true));
+    enterArchiveCta.addEventListener('click', () => openDoorAndEnter(true));
+    skipIntroBtn.addEventListener('click', () => openDoorAndEnter(false));
+    reopenIntroBtn.addEventListener('click', () => {
+      introOverlay.classList.remove('hidden-intro', 'opening');
+    });
+
+    // Sound toggle
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const soundOnIcon = document.getElementById('soundOnIcon');
+    const soundOffIcon = document.getElementById('soundOffIcon');
+    soundToggleBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+      soundOnIcon.classList.toggle('hidden', isMuted);
+      soundOffIcon.classList.toggle('hidden', !isMuted);
+    });
+
+    // ---------------------------------------------------------
+    // F. RENDER TAG FILTER PILLS
+    // ---------------------------------------------------------
+    function renderTagFilters() {
+      const container = document.getElementById('tagFilterContainer');
+      const tabRecords = records.filter((r) => (r.type || 'episode').toLowerCase() === currentTab);
+      const tagSet = new Set();
+      tabRecords.forEach((r) => (r.tags || []).forEach((t) => tagSet.add(t)));
+
+      const allTags = ['All', ...Array.from(tagSet)];
+      container.innerHTML = allTags
+        .map((tag) => {
+          const active = selectedTag === tag;
+          return `
+            <button
+              data-tag="${tag}"
+              class="tag-pill px-3.5 py-1.5 rounded-full text-xs font-bold transition border ${
+                active
+                  ? 'bg-dora-blue text-white border-dora-blue shadow-sm'
+                  : 'bg-white text-slate-600 border-slate-200 hover:border-dora-blue hover:text-dora-blue'
+              }"
+            >
+              ${tag}
+            </button>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('.tag-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedTag = btn.dataset.tag;
+          renderTagFilters();
+          renderCards();
+        });
+      });
+    }
+
+    // ---------------------------------------------------------
+    // G. RENDER EPISODE / SPECIAL / MOVIE CARDS
+    // ---------------------------------------------------------
+    function renderCards() {
+      const grid = document.getElementById('cardsGrid');
+      const emptyState = document.getElementById('emptyState');
+      const emptyTitle = document.getElementById('emptyTitle');
+      const emptyDesc = document.getElementById('emptyDesc');
+      const emptyResetBtn = document.getElementById('emptyResetBtn');
+      const resultCount = document.getElementById('resultCount');
+      const clearBtn = document.getElementById('clearFiltersBtn');
+
+      const tabRecords = records.filter((r) => (r.type || 'episode').toLowerCase() === currentTab);
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = tabRecords.filter((rec) => {
+        const matchesTag = selectedTag === 'All' || (rec.tags || []).includes(selectedTag);
+        if (!matchesTag) return false;
+        if (!q) return true;
+
+        const haystack = [
+          getDisplayTitle(rec),
+          getShortCode(rec),
+          rec.plot || '',
+          (rec.tags || []).join(' '),
+          (rec.characters || []).join(' '),
+          (rec.gadgets || []).map((g) => `${g.name} ${g.use}`).join(' ')
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        return haystack.includes(q);
+      });
+
+      resultCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'result' : 'results'} found`;
+      clearBtn.classList.toggle('hidden', !q && selectedTag === 'All');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        grid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+
+        if (tabRecords.length === 0) {
+          const label = currentTab === 'special' ? 'specials' : currentTab === 'movie' ? 'movies' : 'episodes';
+          emptyTitle.textContent = `No ${label} indexed yet`;
+          emptyDesc.innerHTML = `Add rows with <code class="px-2 py-0.5 rounded bg-slate-100 text-dora-blue font-semibold">type=${currentTab}</code> to your CSV/JSON to populate this tab.`;
+          emptyResetBtn.classList.add('hidden');
+        } else {
+          emptyTitle.textContent = 'No matching entries found';
+          emptyDesc.textContent = 'Try clearing your search term or switching the active tag filter.';
+          emptyResetBtn.classList.remove('hidden');
+        }
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.classList.remove('hidden');
+
+      grid.innerHTML = filtered
+        .map((rec) => {
+          const title = getDisplayTitle(rec);
+          const code = getShortCode(rec);
+          const gadgetChips = (rec.gadgets || [])
+            .map(
+              (g, idx) => `
+              <button
+                type="button"
+                data-open-id="${rec.id}"
+                data-gadget-idx="${idx}"
+                class="gadget-chip-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition"
+                title="View ${g.name} in 3D"
+              >
+                <span class="w-2 h-2 rounded-full bg-dora-yellow ring-1 ring-amber-500"></span>
+                <span>${g.name}</span>
+                <span class="text-[10px] text-amber-700 font-semibold ml-0.5">3D →</span>
+              </button>
+            `
+            )
+            .join('');
+
+          const tagBadges = (rec.tags || [])
+            .slice(0, 3)
+            .map((t) => `<span class="px-2.5 py-0.5 rounded-full bg-sky-50 text-dora-darkBlue text-[11px] font-semibold border border-sky-100">${t}</span>`)
+            .join('');
+
+          return `
+            <article class="group bg-white rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-xl hover:shadow-sky-100/80 border border-sky-100 hover:border-sky-300 transition-all duration-300 flex flex-col justify-between cursor-pointer" data-card-id="${rec.id}">
+              <div>
+                <!-- Card Top Meta -->
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-xl bg-dora-blue text-white text-[11px] font-extrabold tracking-wide shadow-sm">${code}</span>
+                  ${
+                    rec.duration_min
+                      ? `<span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-xl">Full Episode Duration: ${rec.duration_min}</span>`
+                      : ''
+                  }
+                </div>
+
+                <!-- Title -->
+                <h3 class="text-lg sm:text-xl font-black text-slate-900 group-hover:text-dora-blue transition leading-snug mb-2">
+                  ${title}
+                </h3>
+
+                <!-- Plot Excerpt -->
+                <p class="text-slate-600 text-sm leading-relaxed line-clamp-3 mb-4">
+                  ${rec.plot || 'No plot description added yet.'}
+                </p>
+
+                <!-- Tags -->
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  ${tagBadges}
+                </div>
+              </div>
+
+              <!-- Featured Gadgets & CTA -->
+              <div class="pt-4 border-t border-slate-100 space-y-3">
+                ${
+                  gadgetChips
+                    ? `
+                    <div>
+                      <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Featured Gadgets</span>
+                      <div class="flex flex-wrap gap-1.5">${gadgetChips}</div>
+                    </div>
+                  `
+                    : ''
+                }
+
+                <button
+                  type="button"
+                  data-open-id="${rec.id}"
+                  data-gadget-idx="0"
+                  class="inspect-btn w-full py-2.5 rounded-xl bg-sky-50 hover:bg-dora-blue text-dora-darkBlue hover:text-white font-bold text-sm transition flex items-center justify-center gap-2 border border-sky-100 hover:border-dora-blue"
+                >
+                  <span>Inspect Gadgets & Plot</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      // Attach click listeners for cards and gadget chips
+      grid.querySelectorAll('[data-card-id]').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.gadget-chip-btn') || e.target.closest('.inspect-btn')) return;
+          openDetailModal(card.dataset.cardId, 0);
+        });
+      });
+
+      grid.querySelectorAll('.gadget-chip-btn, .inspect-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openDetailModal(btn.dataset.openId, Number(btn.dataset.gadgetIdx || 0));
+        });
+      });
+    }
+
+    // ---------------------------------------------------------
+    // H. EPISODE DETAIL MODAL & 3D GADGET VIEWER
+    // ---------------------------------------------------------
+    const detailModal = document.getElementById('detailModal');
+    const closeDetailModalBtn = document.getElementById('closeDetailModalBtn');
+
+    let activeRecord = null;
+    let activeGadgetIdx = 0;
+
+    // 3D Viewer State
+    const stage3d = document.getElementById('stage3d');
+    const card3d = document.getElementById('card3d');
+    const holoSheen = document.getElementById('holoSheen');
+    const autoSpinBtn = document.getElementById('autoSpinBtn');
+    const resetViewBtn = document.getElementById('resetViewBtn');
+
+    let rotX = 8;
+    let rotY = -14;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+    let autoSpin = false;
+    let spinAnimFrame = null;
+
+    function apply3DTransform() {
+      card3d.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      const sheenX = 50 + rotY * 0.8;
+      const sheenY = 50 - rotX * 0.8;
+      holoSheen.style.background = `radial-gradient(circle at ${sheenX}% ${sheenY}%, rgba(255,255,255,0.45) 0%, rgba(255,209,0,0.18) 30%, rgba(0,149,217,0.08) 65%, transparent 100%)`;
+    }
+
+    function stopAutoSpin() {
+      autoSpin = false;
+      autoSpinBtn.textContent = 'Auto-Spin: Off';
+      autoSpinBtn.classList.remove('bg-dora-blue', 'text-white');
+      if (spinAnimFrame) cancelAnimationFrame(spinAnimFrame);
+    }
+
+    function loopAutoSpin() {
+      if (!autoSpin) return;
+      rotY = (rotY + 0.8) % 360;
+      apply3DTransform();
+      spinAnimFrame = requestAnimationFrame(loopAutoSpin);
+    }
+
+    autoSpinBtn.addEventListener('click', () => {
+      autoSpin = !autoSpin;
+      if (autoSpin) {
+        autoSpinBtn.textContent = 'Auto-Spin: On';
+        autoSpinBtn.classList.add('bg-dora-blue', 'text-white');
+        loopAutoSpin();
+      } else {
+        stopAutoSpin();
+      }
+    });
+
+    resetViewBtn.addEventListener('click', () => {
+      stopAutoSpin();
+      rotX = 8;
+      rotY = -14;
+      card3d.style.transition = 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)';
+      apply3DTransform();
+      setTimeout(() => {
+        card3d.style.transition = '';
+      }, 520);
+    });
+
+    // Pointer / Touch Drag Handlers
+    function onDragStart(clientX, clientY) {
+      isDragging = true;
+      startX = clientX;
+      startY = clientY;
+      card3d.style.transition = '';
+      if (autoSpin) stopAutoSpin();
+    }
+
+    function onDragMove(clientX, clientY) {
+      if (!isDragging) return;
+      const dx = clientX - startX;
+      const dy = clientY - startY;
+      startX = clientX;
+      startY = clientY;
+
+      rotY += dx * 0.55;
+      rotX = Math.max(-55, Math.min(55, rotX - dy * 0.45));
+      apply3DTransform();
+    }
+
+    function onDragEnd() {
+      isDragging = false;
+    }
+
+    stage3d.addEventListener('mousedown', (e) => onDragStart(e.clientX, e.clientY));
+    window.addEventListener('mousemove', (e) => onDragMove(e.clientX, e.clientY));
+    window.addEventListener('mouseup', onDragEnd);
+
+    stage3d.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        onDragStart(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+    stage3d.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 1 && isDragging) {
+        e.preventDefault();
+        onDragMove(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: false });
+    window.addEventListener('touchend', onDragEnd);
+
+    function renderActiveGadget() {
+      const gadgets = activeRecord?.gadgets || [];
+      const tabs = document.getElementById('modalGadgetTabs');
+
+      if (gadgets.length === 0) {
+        tabs.innerHTML = '';
+        document.getElementById('gadgetSvgContainer').innerHTML = getGadgetSVG('');
+        document.getElementById('card3dTitle').textContent = 'No Gadget Listed';
+        document.getElementById('viewerGadgetName').textContent = 'No Gadget Listed';
+        document.getElementById('viewerGadgetUse').textContent = 'Add gadget_name and gadget_use columns in your CSV/JSON.';
+        document.getElementById('viewerGadgetImg').textContent = 'placeholder.png';
+        return;
+      }
+
+      const g = gadgets[activeGadgetIdx] || gadgets[0];
+      tabs.innerHTML = gadgets
+        .map(
+          (item, i) => `
+          <button
+            type="button"
+            data-gidx="${i}"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold transition border ${
+              i === activeGadgetIdx
+                ? 'bg-dora-yellow text-slate-900 border-amber-400 shadow-sm'
+                : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-amber-50'
+            }"
+          >
+            ${item.name}
+          </button>
+        `
+        )
+        .join('');
+
+      tabs.querySelectorAll('[data-gidx]').forEach((b) => {
+        b.addEventListener('click', () => {
+          activeGadgetIdx = Number(b.dataset.gidx);
+          renderActiveGadget();
+        });
+      });
+
+      document.getElementById('gadgetSvgContainer').innerHTML = getGadgetSVG(g.name);
+      document.getElementById('card3dTitle').textContent = g.name;
+      document.getElementById('viewerGadgetName').textContent = g.name;
+      document.getElementById('viewerGadgetUse').textContent = g.use || 'Description not provided yet.';
+      document.getElementById('viewerGadgetImg').textContent = g.img || `${g.name.toLowerCase().replace(/\s+/g, '_')}.png`;
+      apply3DTransform();
+    }
+
+    function openDetailModal(id, gadgetIdx = 0) {
+      const rec = records.find((r) => r.id === id);
+      if (!rec) return;
+      activeRecord = rec;
+      activeGadgetIdx = gadgetIdx;
+
+      document.getElementById('modalBadge').textContent = `${(rec.type || 'episode').toUpperCase()} • ${getShortCode(rec)}`;
+      document.getElementById('modalDuration').textContent = rec.duration_min ? `Full Episode Duration: ${rec.duration_min}` : 'Duration: N/A';
+      document.getElementById('modalTitle').textContent = getDisplayTitle(rec);
+      document.getElementById('modalPlot').textContent = rec.plot || 'No plot available.';
+
+      // Optional Watch Link (hidden when empty)
+      const watchContainer = document.getElementById('modalWatchLinkContainer');
+      const watchLinkEl = document.getElementById('modalWatchLink');
+      if (rec.watch_link && rec.watch_link.trim()) {
+        watchLinkEl.href = rec.watch_link.trim();
+        watchContainer.classList.remove('hidden');
+      } else {
+        watchContainer.classList.add('hidden');
+      }
+
+      document.getElementById('modalCharacters').innerHTML = (rec.characters || [])
+        .map((c) => `<span class="px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">${c}</span>`)
+        .join('') || '<span class="text-xs text-slate-400">None listed</span>';
+
+      document.getElementById('modalTags').innerHTML = (rec.tags || [])
+        .map((t) => `<span class="px-2.5 py-1 rounded-xl bg-sky-50 border border-sky-100 text-xs font-bold text-dora-darkBlue">${t}</span>`)
+        .join('') || '<span class="text-xs text-slate-400">None listed</span>';
+
+      rotX = 8;
+      rotY = -14;
+      renderActiveGadget();
+
+      detailModal.classList.remove('hidden');
+      detailModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDetailModal() {
+      stopAutoSpin();
+      detailModal.classList.add('hidden');
+      detailModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeDetailModalBtn.addEventListener('click', closeDetailModal);
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) closeDetailModal();
+    });
+
+    // ---------------------------------------------------------
+    // I. CSV / TSV / JSON LOADER MODAL
+    // ---------------------------------------------------------
+    const loaderModal = document.getElementById('loaderModal');
+    const openLoaderBtn = document.getElementById('openLoaderBtn');
+    const emptyUploadBtn = document.getElementById('emptyUploadBtn');
+    const closeLoaderModalBtn = document.getElementById('closeLoaderModalBtn');
+    const cancelLoaderBtn = document.getElementById('cancelLoaderBtn');
+    const fileUploadInput = document.getElementById('fileUploadInput');
+    const pasteDataInput = document.getElementById('pasteDataInput');
+    const importDataBtn = document.getElementById('importDataBtn');
+    const loaderStatus = document.getElementById('loaderStatus');
+
+    function showLoader() {
+      loaderStatus.classList.add('hidden');
+      loaderModal.classList.remove('hidden');
+      loaderModal.classList.add('flex');
+    }
+    function hideLoader() {
+      loaderModal.classList.add('hidden');
+      loaderModal.classList.remove('flex');
+    }
+
+    openLoaderBtn.addEventListener('click', showLoader);
+    emptyUploadBtn.addEventListener('click', showLoader);
+    closeLoaderModalBtn.addEventListener('click', hideLoader);
+    cancelLoaderBtn.addEventListener('click', hideLoader);
+    loaderModal.addEventListener('click', (e) => {
+      if (e.target === loaderModal) hideLoader();
+    });
+
+    fileUploadInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        pasteDataInput.value = ev.target.result;
+      };
+      reader.readAsText(file);
+    });
+
+    // Lightweight CSV/TSV parser supporting quoted fields
+    function parseDelimitedLine(line, delimiter) {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === delimiter && !inQuotes) {
+          result.push(current.trim());
+          current = '';
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
+    function splitMulti(val) {
+      if (!val) return [];
+      const sep = val.includes(';') ? ';' : ',';
+      return val.split(sep).map((s) => s.trim()).filter(Boolean);
+    }
+
+    function normalizeRow(row, index) {
+      const season = row.season || 1;
+      const episode_no = row.episode_no || index + 1;
+      const part = row.part || '';
+      const id = row.id || `IMP-S${season}E${episode_no}${part ? `-P${part}` : ''}-${index}`;
+
+      let gadgets = [];
+      if (Array.isArray(row.gadgets)) {
+        gadgets = row.gadgets;
+      } else {
+        const names = splitMulti(row.gadget_name);
+        const uses = splitMulti(row.gadget_use);
+        const imgs = splitMulti(row.gadget_img);
+        gadgets = names.map((name, i) => ({
+          name,
+          use: uses[i] || '',
+          img: imgs[i] || `${name.toLowerCase().replace(/\s+/g, '_')}.png`
+        }));
+      }
+
+      return {
+        id,
+        type: (row.type || 'episode').toLowerCase().trim(),
+        season,
+        episode_no,
+        part,
+        title_hindi: row.title_hindi || null,
+        title_english: row.title_english || null,
+        duration_min: row.duration_min || '',
+        plot: row.plot || '',
+        tags: Array.isArray(row.tags) ? row.tags : splitMulti(row.tags),
+        characters: Array.isArray(row.characters) ? row.characters : splitMulti(row.characters),
+        watch_link: row.watch_link || '',
+        gadgets
+      };
+    }
+
+    importDataBtn.addEventListener('click', () => {
+      const raw = pasteDataInput.value.trim();
+      if (!raw) {
+        loaderStatus.textContent = 'Please upload a file or paste CSV/JSON data first.';
+        loaderStatus.className = 'px-4 py-2.5 rounded-xl text-xs font-bold bg-red-50 text-red-700 border border-red-200';
+        return;
+      }
+
+      try {
+        let imported = [];
+        if (raw.startsWith('[') || raw.startsWith('{')) {
+          const parsed = JSON.parse(raw);
+          const arr = Array.isArray(parsed) ? parsed : [parsed];
+          imported = arr.map((r, i) => normalizeRow(r, i));
+        } else {
+          const lines = raw.split(/\r?\n/).filter((l) => l.trim().length > 0);
+          if (lines.length < 2) throw new Error('Need at least a header row and 1 data row.');
+          const delimiter = lines[0].includes('\t') ? '\t' : ',';
+          const headers = parseDelimitedLine(lines[0], delimiter).map((h) => h.toLowerCase().trim());
+          imported = lines.slice(1).map((line, idx) => {
+            const cols = parseDelimitedLine(line, delimiter);
+            const obj = {};
+            headers.forEach((h, i) => {
+              obj[h] = cols[i] || '';
+            });
+            return normalizeRow(obj, idx);
+          });
+        }
+
+        if (imported.length === 0) throw new Error('No valid rows found.');
+        records = [...records, ...imported];
+        selectedTag = 'All';
+        renderTagFilters();
+        renderCards();
+
+        loaderStatus.textContent = `Imported ${imported.length} new ${imported.length === 1 ? 'row' : 'rows'} successfully!`;
+        loaderStatus.className = 'px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        setTimeout(hideLoader, 900);
+      } catch (err) {
+        loaderStatus.textContent = `Could not parse data: ${err.message}`;
+        loaderStatus.className = 'px-4 py-2.5 rounded-xl text-xs font-bold bg-red-50 text-red-700 border border-red-200';
+      }
+    });
+
+    // ---------------------------------------------------------
+    // J. NAVIGATION, SEARCH & RESET EVENTS
+    // ---------------------------------------------------------
+    const modeHeading = document.getElementById('modeHeading');
+    const modeSubheading = document.getElementById('modeSubheading');
+    const searchInput = document.getElementById('searchInput');
+    const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+    const emptyResetBtn = document.getElementById('emptyResetBtn');
+
+    document.querySelectorAll('.mode-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentTab = btn.dataset.tab;
+        selectedTag = 'All';
+
+        document.querySelectorAll('.mode-tab').forEach((t) => {
+          const active = t === btn;
+          t.classList.toggle('bg-dora-blue', active);
+          t.classList.toggle('text-white', active);
+          t.classList.toggle('shadow-sm', active);
+          t.classList.toggle('text-slate-600', !active);
+        });
+
+        const titles = {
+          episode: ['Episodes Index', 'Search by title, plot keywords, characters, tags, or gadget names.'],
+          special: ['Specials Index', 'Feature-length TV specials and holiday broadcasts.'],
+          movie: ['Movies Index', 'Classic and modern theatrical Doraemon movies.']
+        };
+        modeHeading.textContent = titles[currentTab][0];
+        modeSubheading.textContent = titles[currentTab][1];
+
+        renderTagFilters();
+        renderCards();
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    function resetFilters() {
+      searchQuery = '';
+      selectedTag = 'All';
+      searchInput.value = '';
+      renderTagFilters();
+      renderCards();
+    }
+
+    clearFiltersBtn.addEventListener('click', resetFilters);
+    emptyResetBtn.addEventListener('click', resetFilters);
+
+    // ---------------------------------------------------------
+    // K. INITIALIZE ON LOAD
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTagFilters();
+      renderCards();
+    });
+  </script>
+</body>
+</html>
