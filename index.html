@@ -305,6 +305,219 @@
     }
 
     /* ============================================================
+       0B. FULLSCREEN GLITCH TAGLINE INTRO (BETWEEN BOOT & DOOR)
+    ============================================================ */
+    #glitch-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 2600;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: #070810;
+      background-image:
+        linear-gradient(to right, rgba(93, 96, 214, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(93, 96, 214, 0.16) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 42, 133, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 42, 133, 0.06) 1px, transparent 1px);
+      background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding:
+        calc(20px + env(safe-area-inset-top))
+        calc(20px + env(safe-area-inset-right))
+        calc(20px + env(safe-area-inset-bottom))
+        calc(20px + env(safe-area-inset-left));
+      text-align: center;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    #glitch-intro.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .glitch-hud-top {
+      position: absolute;
+      top: calc(14px + env(safe-area-inset-top));
+      left: calc(16px + env(safe-area-inset-left));
+      right: calc(16px + env(safe-area-inset-right));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      border-bottom: 1px solid rgba(93, 96, 214, 0.35);
+      padding-bottom: 10px;
+    }
+
+    .glitch-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      max-width: 960px;
+      width: 100%;
+    }
+
+    .glitch-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      color: var(--yellow);
+      border: 1px solid var(--yellow);
+      background: rgba(255, 230, 0, 0.08);
+      padding: 5px 14px;
+      text-transform: uppercase;
+    }
+
+    .glitch-hero {
+      position: relative;
+      display: inline-block;
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(36px, 9.5vw, 96px);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: 0.1em;
+      color: #ffffff;
+      text-transform: uppercase;
+      text-shadow: 0 0 24px rgba(93, 96, 214, 0.55);
+    }
+
+    #glitch-intro.active .glitch-hero {
+      animation: glitchJitter 0.28s steps(2, end) infinite;
+    }
+
+    .glitch-hero::before,
+    .glitch-hero::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .glitch-hero::before {
+      color: var(--pink);
+      z-index: -1;
+    }
+
+    .glitch-hero::after {
+      color: var(--yellow);
+      z-index: -2;
+    }
+
+    #glitch-intro.active .glitch-hero::before {
+      animation: glitchSliceTop 0.75s steps(3, end) infinite;
+    }
+
+    #glitch-intro.active .glitch-hero::after {
+      animation: glitchSliceBottom 0.9s steps(3, end) infinite;
+    }
+
+    .glitch-tagline {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(16px, 3vw, 30px);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      line-height: 1.4;
+      color: var(--text-main);
+      text-transform: uppercase;
+    }
+
+    .glitch-tagline .hl-pink { color: var(--pink); }
+    .glitch-tagline .hl-yellow { color: var(--yellow); }
+    .glitch-tagline .hl-orange { color: var(--orange); }
+
+    .glitch-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(93, 96, 214, 0.4);
+      padding-top: 12px;
+      width: min(100%, 520px);
+    }
+
+    .glitch-bar {
+      width: min(100%, 420px);
+      height: 4px;
+      background: rgba(93, 96, 214, 0.2);
+      position: relative;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .glitch-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--purple), var(--pink), var(--yellow));
+      transition: width 4.4s linear;
+    }
+    #glitch-intro.active .glitch-bar-fill {
+      width: 100%;
+    }
+
+    @keyframes glitchJitter {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 1px); }
+      50% { transform: translate(2px, -1px); }
+      75% { transform: translate(-1px, -2px); }
+    }
+
+    @keyframes glitchSliceTop {
+      0% {
+        transform: translate(-5px, -2px);
+        clip-path: inset(8% 0 68% 0);
+      }
+      25% {
+        transform: translate(6px, 2px);
+        clip-path: inset(40% 0 36% 0);
+      }
+      50% {
+        transform: translate(-4px, 0);
+        clip-path: inset(72% 0 8% 0);
+      }
+      75% {
+        transform: translate(5px, -3px);
+        clip-path: inset(22% 0 54% 0);
+      }
+      100% {
+        transform: translate(-5px, -2px);
+        clip-path: inset(8% 0 68% 0);
+      }
+    }
+
+    @keyframes glitchSliceBottom {
+      0% {
+        transform: translate(5px, 2px);
+        clip-path: inset(64% 0 12% 0);
+      }
+      33% {
+        transform: translate(-6px, -2px);
+        clip-path: inset(18% 0 58% 0);
+      }
+      66% {
+        transform: translate(4px, 1px);
+        clip-path: inset(48% 0 26% 0);
+      }
+      100% {
+        transform: translate(5px, 2px);
+        clip-path: inset(64% 0 12% 0);
+      }
+    }
+
+    /* ============================================================
        1. ANIMATED ANYWHERE DOOR INTRO OVERLAY
     ============================================================ */
     #door-overlay {
@@ -1990,9 +2203,36 @@
   </div>
 
   <!-- ============================================================
+       0B. FULLSCREEN GLITCH TAGLINE INTRO (BETWEEN BOOT & DOOR)
+  ============================================================ -->
+  <div id="glitch-intro" role="region" aria-label="DORA-INDEX Tagline Intro">
+    <div class="glitch-hud-top">
+      <span>DORA-INDEX // ARCHIVE IDENTITY</span>
+      <button type="button" class="skip-btn" id="skip-glitch-btn">SKIP &gt;&gt;</button>
+    </div>
+
+    <div class="glitch-stage">
+      <div class="glitch-eyebrow">SIGNAL LOCKED // 22C ARCHIVE</div>
+      <h1 class="glitch-hero" data-text="DORA-INDEX">DORA-INDEX</h1>
+      <p class="glitch-tagline">
+        THE <span class="hl-pink">DORAEMON</span>
+        <span class="hl-yellow">EPISODES</span>,
+        <span class="hl-orange">MOVIES</span> &amp;
+        <span class="hl-pink">SPECIALS</span> INDEXER
+      </p>
+      <div class="glitch-sub">
+        SEARCHABLE SEASONS // TAGGED DOSSIERS // COMPLETE COLLECTION
+      </div>
+      <div class="glitch-bar" aria-hidden="true">
+        <div class="glitch-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
        1. ANYWHERE DOOR INTRO OVERLAY
   ============================================================ -->
-  <div id="door-overlay" role="dialog" aria-label="Anywhere Door Portal Entry">
+  <div id="door-overlay" class="hidden-overlay is-gone" role="dialog" aria-label="Anywhere Door Portal Entry">
     <div class="door-hud-top">
       <div>MATSUSHIBA ROBOT FACTORY ARCHIVE</div>
       <button type="button" class="skip-btn" id="skip-door-btn">SKIP PORTAL &gt;&gt;</button>
@@ -2416,10 +2656,10 @@
       bootTimers = [];
       bootPctText.textContent = "100%";
       bootProgressFill.style.width = "100%";
-      bootStatusText.textContent = "BOOT COMPLETE // HANDING OFF TO PORTAL...";
+      bootStatusText.textContent = "BOOT COMPLETE // LAUNCHING TAGLINE...";
       bootLoader.classList.add("hidden-boot");
       setTimeout(() => bootLoader.classList.add("is-gone"), 500);
-      playDoorIntroAnimations();
+      playGlitchIntro();
     }
 
     function runBootConsole() {
@@ -2494,6 +2734,58 @@
     }
 
     document.getElementById("skip-boot-btn").addEventListener("click", finishBootSequence);
+
+    /* ============================================================
+       0B. GLITCH TAGLINE INTRO LOGIC (BETWEEN BOOT & DOOR)
+    ============================================================ */
+    const glitchIntro = document.getElementById("glitch-intro");
+    let glitchTimer = null;
+    let glitchHideTimer = null;
+    let glitchFinished = false;
+
+    function finishGlitchIntro() {
+      if (glitchFinished) return;
+      glitchFinished = true;
+      clearTimeout(glitchTimer);
+      clearTimeout(doorHideTimer);
+      doorFrame.classList.remove("opening");
+      doorOverlay.classList.remove("is-gone");
+      void doorOverlay.offsetWidth;
+      doorOverlay.classList.remove("hidden-overlay");
+      glitchIntro.classList.remove("active");
+      glitchHideTimer = setTimeout(() => {
+        glitchIntro.classList.add("is-gone");
+      }, 450);
+      playDoorIntroAnimations();
+    }
+
+    function playGlitchIntro() {
+      glitchFinished = false;
+      clearTimeout(glitchTimer);
+      clearTimeout(glitchHideTimer);
+      glitchIntro.classList.remove("is-gone");
+      glitchIntro.style.transition = "none";
+      glitchIntro.classList.add("active");
+      void glitchIntro.offsetWidth;
+      glitchIntro.style.transition = "";
+      glitchTimer = setTimeout(finishGlitchIntro, 4500);
+    }
+
+    function playGlitchIntro() {
+      glitchFinished = false;
+      clearTimeout(glitchTimer);
+      clearTimeout(glitchHideTimer);
+      glitchIntro.classList.remove("is-gone");
+      void glitchIntro.offsetWidth;
+      glitchIntro.classList.add("active");
+      glitchTimer = setTimeout(finishGlitchIntro, 2600);
+    }
+
+    document.getElementById("skip-glitch-btn").addEventListener("click", finishGlitchIntro);
+    glitchIntro.addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      finishGlitchIntro();
+    });
 
     /* ============================================================
        1. ANYWHERE DOOR INTRO ANIMATION + TELEMETRY COUNTERS
@@ -3146,6 +3438,7 @@
     function isAnyOverlayBlocking() {
       return (
         !bootLoader.classList.contains("hidden-boot") ||
+        glitchIntro.classList.contains("active") ||
         !doorOverlay.classList.contains("hidden-overlay") ||
         dossierModal.classList.contains("open") ||
         schemaModal.classList.contains("open") ||
