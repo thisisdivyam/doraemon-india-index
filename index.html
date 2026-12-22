@@ -1,0 +1,3232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0f1a" />
+  <title>DORA-INDEX</title>
+  <!-- Google Fonts: Chakra Petch & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       22ND-CENTURY ENGINEERING BLUEPRINT DESIGN TOKENS
+       STRICTLY SHARP 90-DEGREE CORNERS EVERYWHERE
+    ============================================================ */
+    :root {
+      --bg-base: #0d0f1a;
+      --bg-panel: #090b14;
+      --bg-card: #121526;
+      --bg-card-hover: #171b31;
+
+      --purple: #5d60d6;
+      --purple-dim: rgba(93, 96, 214, 0.22);
+      --pink: #ff2a85;
+      --pink-dim: rgba(255, 42, 133, 0.2);
+      --yellow: #ffe600;
+      --yellow-dim: rgba(255, 230, 0, 0.18);
+      --orange: #ff6b00;
+      --orange-dim: rgba(255, 107, 0, 0.2);
+
+      --text-main: #e6e9f5;
+      --text-muted: #8b93b8;
+      --border-hairline: rgba(93, 96, 214, 0.35);
+      --border-strong: rgba(93, 96, 214, 0.75);
+
+      --grid-minor: rgba(93, 96, 214, 0.08);
+      --grid-major: rgba(93, 96, 214, 0.18);
+
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font-display: 'Chakra Petch', 'JetBrains Mono', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+    }
+
+    html {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      overflow-x: clip;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: clip;
+      overflow-y: visible;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: rgba(255, 42, 133, 0.25);
+    }
+
+    body.scroll-locked {
+      overflow: hidden;
+    }
+
+    .is-gone {
+      display: none !important;
+    }
+
+    button, a, input, select, .door-frame {
+      touch-action: manipulation;
+    }
+
+    /* Dual-scale Blueprint Grid Background */
+    body {
+      background-image:
+        linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+      background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+      background-position: -1px -1px;
+    }
+
+    /* Subtle CRT / Blueprint Scanline Overlay */
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 0, 0, 0.12) 4px
+      );
+      opacity: 0.45;
+    }
+
+    /* Sharp Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border-hairline);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--purple);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--pink);
+    }
+
+    /* Diagonal Hatch Pattern Utility */
+    .hatch-bg {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(93, 96, 214, 0.12),
+        rgba(93, 96, 214, 0.12) 4px,
+        transparent 4px,
+        transparent 10px
+      );
+    }
+
+    /* ============================================================
+       0. CONSOLE BOOT LOADING SCREEN (SHOWN FIRST ON PAGE LOAD)
+    ============================================================ */
+    #boot-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: #070810;
+      background-image:
+        linear-gradient(to right, rgba(93, 96, 214, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(93, 96, 214, 0.16) 1px, transparent 1px),
+        linear-gradient(to right, rgba(93, 96, 214, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(93, 96, 214, 0.06) 1px, transparent 1px);
+      background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding:
+        calc(16px + env(safe-area-inset-top))
+        calc(16px + env(safe-area-inset-right))
+        calc(16px + env(safe-area-inset-bottom))
+        calc(16px + env(safe-area-inset-left));
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #boot-loader.hidden-boot {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .boot-terminal {
+      width: 100%;
+      max-width: 720px;
+      background: rgba(9, 11, 20, 0.96);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 0 36px rgba(93, 96, 214, 0.25);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .boot-terminal::before,
+    .boot-terminal::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .boot-terminal::before {
+      top: -2px;
+      left: -2px;
+      border-top: 2px solid var(--pink);
+      border-left: 2px solid var(--pink);
+    }
+    .boot-terminal::after {
+      bottom: -2px;
+      right: -2px;
+      border-bottom: 2px solid var(--yellow);
+      border-right: 2px solid var(--yellow);
+    }
+
+    .boot-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-strong);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--yellow);
+    }
+
+    .boot-body {
+      padding: 16px;
+      height: 270px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: var(--text-main);
+      background: #06070d;
+    }
+
+    .boot-line {
+      margin: 0 0 4px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .boot-tag-boot { color: var(--purple); font-weight: 700; }
+    .boot-tag-mem  { color: var(--yellow); font-weight: 700; }
+    .boot-tag-idx  { color: var(--pink); font-weight: 700; }
+    .boot-tag-sys  { color: var(--orange); font-weight: 700; }
+    .boot-ok       { color: var(--yellow); font-weight: 700; }
+
+    .boot-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 13px;
+      background: var(--pink);
+      vertical-align: middle;
+      margin-left: 4px;
+      box-shadow: 0 0 8px var(--pink);
+      animation: bootCursorBlink 0.7s steps(2, start) infinite;
+    }
+
+    @keyframes bootCursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .boot-footer {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-panel);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .boot-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+    }
+
+    .boot-pct {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--yellow);
+      text-shadow: 0 0 10px rgba(255, 230, 0, 0.7);
+    }
+
+    .boot-progress-track {
+      width: 100%;
+      height: 14px;
+      background: #05060b;
+      border: 1px solid var(--border-strong);
+      padding: 2px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .boot-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--pink) 0px,
+        var(--pink) 10px,
+        #070810 10px,
+        #070810 13px
+      );
+      box-shadow: 0 0 12px rgba(255, 42, 133, 0.7);
+      transition: width 0.12s linear;
+    }
+
+    /* ============================================================
+       1. ANIMATED ANYWHERE DOOR INTRO OVERLAY
+    ============================================================ */
+    #door-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: #070810;
+      background-image:
+        linear-gradient(to right, rgba(255, 42, 133, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 42, 133, 0.14) 1px, transparent 1px),
+        linear-gradient(to right, rgba(93, 96, 214, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(93, 96, 214, 0.08) 1px, transparent 1px);
+      background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding:
+        calc(14px + env(safe-area-inset-top))
+        calc(16px + env(safe-area-inset-right))
+        calc(20px + env(safe-area-inset-bottom))
+        calc(16px + env(safe-area-inset-left));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    #door-overlay.hidden-overlay {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .door-hud-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      border-bottom: 1px solid rgba(255, 42, 133, 0.35);
+      padding-bottom: 10px;
+    }
+
+    .skip-btn {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 12px;
+      cursor: pointer;
+      letter-spacing: 0.1em;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .skip-btn:hover {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #fff;
+    }
+
+    /* 3D Perspective Stage for Anywhere Door */
+    .door-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+      max-width: 1120px;
+      margin: auto 0;
+      padding: 16px 0;
+    }
+
+    .door-gateway-header {
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .door-gateway-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.8vw, 32px);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #fff;
+      margin: 0;
+      text-transform: uppercase;
+    }
+    .door-gateway-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.18em;
+      margin-top: 4px;
+    }
+
+    .door-calibration {
+      position: relative;
+      padding: 18px 28px;
+      border: 1px dashed rgba(255, 42, 133, 0.45);
+      background: rgba(9, 11, 20, 0.72);
+    }
+    .door-calibration::before {
+      content: "UNIT: DOKODEMO-01 // DIM: 1900x920MM";
+      position: absolute;
+      top: -10px;
+      left: 12px;
+      background: #070810;
+      padding: 0 8px;
+      font-size: 10px;
+      color: var(--pink);
+      letter-spacing: 0.12em;
+    }
+    .door-calibration::after {
+      content: "PORTAL CALIBRATION: READY";
+      position: absolute;
+      bottom: -10px;
+      right: 12px;
+      background: #070810;
+      padding: 0 8px;
+      font-size: 10px;
+      color: var(--yellow);
+      letter-spacing: 0.12em;
+    }
+
+    .door-frame {
+      position: relative;
+      width: 164px;
+      height: 248px;
+      border: 5px solid var(--pink);
+      background: #05060b;
+      perspective: 950px;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(255, 42, 133, 0.35), inset 0 0 24px rgba(255, 42, 133, 0.25);
+    }
+
+    .door-portal {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(93, 96, 214, 0.9), rgba(255, 42, 133, 0.85), rgba(255, 230, 0, 0.9));
+      opacity: 0.15;
+      transition: opacity 0.6s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .door-portal-grid {
+      width: 100%;
+      height: 100%;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    .door-leaf {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #ff2a85 0%, #c81965 100%);
+      border: 2px solid #ff7cb4;
+      transform-origin: left center;
+      transform: rotateY(0deg);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 13px;
+    }
+
+    .door-panel-top,
+    .door-panel-bottom {
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      background: rgba(13, 15, 26, 0.16);
+      flex: 1;
+    }
+    .door-panel-top {
+      margin-bottom: 11px;
+    }
+
+    .door-knob {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      background: var(--yellow);
+      border: 2px solid #090b14;
+      box-shadow: 0 0 12px var(--yellow);
+    }
+
+    .door-frame.opening .door-leaf {
+      transform: rotateY(-112deg);
+    }
+    .door-frame.opening .door-portal {
+      opacity: 1;
+    }
+
+    /* Fullscreen Flash Effect on Door Open */
+    #portal-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      background: linear-gradient(135deg, #ffffff, var(--pink), var(--purple));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    #portal-flash.active {
+      opacity: 0.95;
+    }
+
+    .door-cta {
+      background: var(--pink);
+      color: #090b14;
+      border: 2px solid var(--pink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      padding: 10px 26px;
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow: 4px 4px 0 var(--yellow);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .door-cta:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--yellow);
+    }
+    .door-cta:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--yellow);
+    }
+
+    /* ============================================================
+       1B. LIVE ARCHIVE TELEMETRY BAR (PINNED AT BOTTOM)
+    ============================================================ */
+    .telemetry-manifest {
+      width: 100%;
+      max-width: 1120px;
+      margin-top: auto;
+      background: rgba(9, 11, 20, 0.92);
+      border: 1px solid var(--border-strong);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .telemetry-manifest::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 160px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(93, 96, 214, 0.14),
+        rgba(255, 230, 0, 0.12),
+        transparent
+      );
+      transform: translateX(-200px);
+      pointer-events: none;
+      animation: telemetrySweep 5.5s linear infinite;
+    }
+
+    @keyframes telemetrySweep {
+      0% { transform: translateX(-220px); }
+      45% { transform: translateX(1280px); }
+      100% { transform: translateX(1280px); }
+    }
+
+    .telemetry-bar-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(18, 21, 38, 0.9);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+    }
+
+    .live-sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border: 1px solid var(--yellow);
+      background: rgba(255, 230, 0, 0.1);
+      color: var(--yellow);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    .live-sync-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--yellow);
+      box-shadow: 0 0 8px var(--yellow);
+      animation: liveBlink 1.1s steps(2, start) infinite;
+    }
+    @keyframes liveBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .telemetry-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      padding: 12px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(93, 96, 214, 0.06),
+        rgba(93, 96, 214, 0.06) 3px,
+        transparent 3px,
+        transparent 9px
+      );
+    }
+
+    .telemetry-card::before,
+    .telemetry-card::after {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      pointer-events: none;
+    }
+    .telemetry-card::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid var(--col-accent, var(--purple));
+      border-left: 2px solid var(--col-accent, var(--purple));
+    }
+    .telemetry-card::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid var(--col-accent, var(--purple));
+      border-right: 2px solid var(--col-accent, var(--purple));
+    }
+
+    .telemetry-top-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--col-bar, var(--col-accent, var(--purple)));
+    }
+
+    .telemetry-heading {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--col-accent, var(--text-main));
+      margin-top: 2px;
+    }
+
+    .telemetry-number {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.3vw, 30px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      line-height: 1.1;
+      text-shadow: 0 0 10px var(--col-glow, rgba(93, 96, 214, 0.7));
+      animation: neonGlowPulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes neonGlowPulse {
+      0%, 100% {
+        text-shadow:
+          0 0 6px var(--col-glow, rgba(93, 96, 214, 0.65)),
+          0 0 16px var(--col-glow, rgba(93, 96, 214, 0.4));
+      }
+      50% {
+        text-shadow:
+          0 0 12px var(--col-glow, rgba(93, 96, 214, 0.95)),
+          0 0 26px var(--col-glow, rgba(93, 96, 214, 0.65)),
+          0 0 38px var(--col-glow, rgba(93, 96, 214, 0.35));
+      }
+    }
+
+    .telemetry-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      border-top: 1px solid rgba(93, 96, 214, 0.22);
+      padding-top: 6px;
+      margin-top: auto;
+    }
+
+    /* ============================================================
+       1C. GEOMETRIC BLOCK-ERASE REVEAL ANIMATION FOR HEADINGS
+    ============================================================ */
+    .erase-reveal {
+      position: relative;
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+
+    .erase-reveal .erase-text {
+      display: inline-block;
+      opacity: 0;
+    }
+
+    .erase-reveal::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--erase-color, var(--pink));
+      border-right: 3px solid #ffffff;
+      transform: scaleX(0);
+      transform-origin: left center;
+      pointer-events: none;
+    }
+
+    #door-overlay.play-erase .erase-reveal .erase-text {
+      animation: eraseTextShow 0.01s linear forwards;
+      animation-delay: calc(var(--erase-delay, 0s) + 0.26s);
+    }
+
+    #door-overlay.play-erase .erase-reveal::after {
+      animation: eraseCurtainWipe 0.62s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+      animation-delay: var(--erase-delay, 0s);
+    }
+
+    @keyframes eraseTextShow {
+      to { opacity: 1; }
+    }
+
+    @keyframes eraseCurtainWipe {
+      0% {
+        transform: scaleX(0);
+        transform-origin: left center;
+      }
+      42% {
+        transform: scaleX(1);
+        transform-origin: left center;
+      }
+      48% {
+        transform: scaleX(1);
+        transform-origin: right center;
+      }
+      100% {
+        transform: scaleX(0);
+        transform-origin: right center;
+      }
+    }
+
+    /* ============================================================
+       2. MAIN HEADER & BLUEPRINT HUD NAVIGATION
+    ============================================================ */
+    .app-shell {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px;
+      position: relative;
+      z-index: 10;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Desktop Push: slide entire workspace to the left when sidebar opens */
+    @media (min-width: 1025px) {
+      body.sidebar-open .app-shell {
+        transform: translateX(-300px);
+      }
+    }
+
+    .hud-header {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .hud-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .hud-top-bar .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--yellow);
+      margin-right: 6px;
+      box-shadow: 0 0 8px var(--yellow);
+      animation: liveBlink 1.4s steps(2, start) infinite;
+    }
+
+    .hud-top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-hud {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 12px;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      transition: all 0.15s ease;
+    }
+    .btn-hud:hover {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #fff;
+    }
+    .btn-hud.pink-outline {
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+    .btn-hud.pink-outline:hover {
+      background: var(--pink);
+      color: #090b14;
+    }
+
+    .hud-brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 16px;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin: 0;
+      color: #fff;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      letter-spacing: 0.12em;
+    }
+
+    .live-counter-box {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .metric-cell {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      padding: 8px 14px;
+      min-width: 110px;
+    }
+    .metric-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+    }
+    .metric-val {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--yellow);
+    }
+
+    /* Primary Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border-strong);
+      background: var(--bg-panel);
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border-hairline);
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 14px 12px;
+      cursor: pointer;
+      text-transform: uppercase;
+      position: relative;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .nav-tab:last-child {
+      border-right: none;
+    }
+    .nav-tab .tab-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-tab[data-tab="seasons"].active,
+    .nav-tab[data-tab="seasons"]:hover {
+      background: var(--purple-dim);
+      color: #fff;
+      box-shadow: inset 0 -3px 0 var(--purple);
+    }
+    .nav-tab[data-tab="movies"].active,
+    .nav-tab[data-tab="movies"]:hover {
+      background: var(--orange-dim);
+      color: var(--orange);
+      box-shadow: inset 0 -3px 0 var(--orange);
+    }
+    .nav-tab[data-tab="specials"].active,
+    .nav-tab[data-tab="specials"]:hover {
+      background: var(--pink-dim);
+      color: var(--pink);
+      box-shadow: inset 0 -3px 0 var(--pink);
+    }
+    .nav-tab[data-tab="search"].active,
+    .nav-tab[data-tab="search"]:hover {
+      background: var(--yellow-dim);
+      color: var(--yellow);
+      box-shadow: inset 0 -3px 0 var(--yellow);
+    }
+
+    /* ============================================================
+       3. INDEXER CONTROLS & SEARCH / SORT BAR
+    ============================================================ */
+    .controls-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 12px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-prefix {
+      position: absolute;
+      left: 12px;
+      color: var(--purple);
+      font-weight: 700;
+      font-size: 13px;
+      pointer-events: none;
+    }
+    #search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 12px 12px 12px 42px;
+      outline: none;
+    }
+    #search-input:focus {
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 1px var(--yellow);
+    }
+
+    .sort-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 0 14px;
+      cursor: pointer;
+      outline: none;
+      min-height: 42px;
+    }
+    .sort-select:focus {
+      border-color: var(--pink);
+    }
+
+    .btn-reset {
+      background: transparent;
+      border: 1px solid var(--orange);
+      color: var(--orange);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 0 16px;
+      cursor: pointer;
+      min-height: 42px;
+      transition: all 0.15s ease;
+    }
+    .btn-reset:hover {
+      background: var(--orange);
+      color: #090b14;
+    }
+
+    /* Season Selector Bar (Shown on SEASONS tab) */
+    .season-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 10px 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+    }
+    .season-bar-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      margin-right: 4px;
+    }
+    .season-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-transform: uppercase;
+    }
+    .season-pill:hover {
+      border-color: var(--purple);
+      color: #fff;
+    }
+    .season-pill.active {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #fff;
+      box-shadow: 3px 3px 0 var(--yellow);
+    }
+
+    /* ============================================================
+       4. ARCHIVE GRID & CARDS
+    ============================================================ */
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .archive-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .archive-card:hover {
+      transform: translate(-3px, -3px);
+      background: var(--bg-card-hover);
+      border-color: var(--card-accent, var(--purple));
+      box-shadow: 4px 4px 0 var(--card-accent, var(--purple));
+    }
+
+    .card-top-bar {
+      height: 4px;
+      width: 100%;
+      background: var(--card-accent, var(--purple));
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .card-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      gap: 8px;
+    }
+
+    .code-badge {
+      background: var(--bg-panel);
+      border: 1px solid var(--card-accent, var(--purple));
+      color: var(--card-accent, var(--purple));
+      padding: 3px 8px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .era-badge {
+      color: var(--text-muted);
+      font-size: 10px;
+      border: 1px solid var(--border-hairline);
+      padding: 3px 6px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      margin: 2px 0;
+      line-height: 1.3;
+      color: #fff;
+    }
+
+    .card-plot {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .gadget-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 230, 0, 0.1);
+      border: 1px solid var(--yellow);
+      color: var(--yellow);
+      font-size: 11px;
+      padding: 4px 8px;
+      width: fit-content;
+      font-weight: 600;
+    }
+
+    .char-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .mini-chip {
+      font-size: 10px;
+      padding: 3px 7px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-main);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .mini-chip.tag-chip-horror {
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+    .mini-chip.tag-chip-emotional {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border-hairline);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-panel);
+      font-size: 11px;
+    }
+    .inspect-link {
+      color: var(--card-accent, var(--purple));
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-panel);
+      color: var(--text-muted);
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .spec-table td {
+      padding: 8px 10px;
+      border: 1px solid var(--border-hairline);
+    }
+    .spec-table td:first-child {
+      color: var(--text-muted);
+      width: 40%;
+      background: var(--bg-card);
+    }
+
+    /* ============================================================
+       5. SLIDE-OUT COMMAND SIDEBAR (DESKTOP PUSH / TOUCH WINDOW)
+    ============================================================ */
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1650;
+      background: rgba(5, 6, 12, 0.72);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .sidebar-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .command-sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 300px;
+      z-index: 1700;
+      background: var(--bg-panel);
+      border-left: 2px solid var(--purple);
+      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.55);
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+    }
+    .command-sidebar.open {
+      transform: translateX(0);
+    }
+
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-strong);
+      background: var(--bg-card);
+    }
+    .sidebar-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--yellow);
+      margin: 0;
+    }
+    .sidebar-close-btn {
+      background: transparent;
+      border: 1px solid var(--pink);
+      color: var(--pink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .sidebar-close-btn:hover {
+      background: var(--pink);
+      color: #090b14;
+    }
+
+    .sidebar-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .sidebar-section-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.14em;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 6px;
+      margin-bottom: 2px;
+    }
+
+    .sidebar-action-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.15s ease;
+    }
+    .sidebar-action-btn:hover {
+      background: var(--purple-dim);
+      border-color: var(--yellow);
+      color: #fff;
+      transform: translateX(-3px);
+    }
+    .sidebar-action-btn.accent-pink {
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+    .sidebar-action-btn.accent-pink:hover {
+      background: var(--pink);
+      color: #090b14;
+    }
+    .sidebar-action-btn.accent-yellow {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+    .sidebar-action-btn.accent-yellow:hover {
+      background: var(--yellow);
+      color: #090b14;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      background: rgba(18, 21, 38, 0.6);
+    }
+
+    /* Mobile & Tablet Touch Interface: centered separate window with large touch buttons */
+    @media (max-width: 1024px) {
+      .command-sidebar {
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        width: min(92vw, 420px);
+        max-height: 86dvh;
+        border: 2px solid var(--purple);
+        box-shadow: 8px 8px 0 rgba(93, 96, 214, 0.35);
+        transform: translate(-50%, -46%) scale(0.96);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+      }
+      .command-sidebar.open {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+      .sidebar-action-btn {
+        padding: 18px 18px;
+        min-height: 54px;
+        font-size: 15px;
+      }
+      .sidebar-close-btn {
+        padding: 10px 14px;
+        min-height: 44px;
+        font-size: 12px;
+      }
+    }
+
+    /* Inspect Database & A-Z Viewer Styles */
+    .db-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .db-stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-top: 3px solid var(--db-accent, var(--purple));
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .db-stat-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+    }
+    .db-stat-val {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .db-sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      color: var(--yellow);
+      border: 1px solid var(--yellow);
+      padding: 3px 8px;
+      background: rgba(255, 230, 0, 0.08);
+    }
+
+    .az-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .az-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .az-row:hover {
+      border-color: var(--pink);
+      background: var(--bg-card-hover);
+      transform: translateX(3px);
+    }
+    .az-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .az-meta {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-align: right;
+    }
+
+    .az-pagination {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .az-page-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .az-page-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 11px;
+      cursor: pointer;
+      min-width: 36px;
+    }
+    .az-page-btn:hover:not(:disabled) {
+      background: var(--purple);
+      color: #fff;
+    }
+    .az-page-btn.active {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: #090b14;
+    }
+    .az-page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* ============================================================
+       6. MODALS (DOSSIER, JSON SCHEMA, INSPECT DB, A-Z VIEWER)
+    ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(5, 6, 12, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      max-height: 90dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+      background: var(--bg-panel);
+      border: 2px solid var(--purple);
+      box-shadow: 8px 8px 0 rgba(93, 96, 214, 0.35);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-strong);
+      background: var(--bg-card);
+    }
+    .modal-header h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 16px;
+      letter-spacing: 0.1em;
+    }
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--pink);
+      color: var(--pink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+    .modal-close:hover {
+      background: var(--pink);
+      color: #090b14;
+    }
+
+    .modal-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Subpart Blocks (SuPa 1 / SuPa 2) & Screenshot Slots */
+    .subparts-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .subpart-block {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .subpart-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .subpart-badge {
+      background: var(--pink);
+      color: #090b14;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 3px 8px;
+    }
+    .subpart-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+    }
+    .screenshot-section-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .screenshot-slot {
+      aspect-ratio: 16 / 9;
+      border: 1px dashed var(--border-strong);
+      background: #06070d;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(93, 96, 214, 0.08),
+        rgba(93, 96, 214, 0.08) 4px,
+        transparent 4px,
+        transparent 10px
+      );
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      overflow: hidden;
+    }
+    .screenshot-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .json-pre {
+      background: #06070d;
+      border: 1px solid var(--border-hairline);
+      padding: 14px;
+      font-size: 11px;
+      color: #a6e3ff;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-height: 300px;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Toast Notification (No alert()) */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 3500;
+      background: var(--yellow);
+      color: #090b14;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border: 2px solid #090b14;
+      box-shadow: 4px 4px 0 var(--pink);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       7. RESPONSIVE BREAKPOINTS (TABLET, MOBILE & TOUCHSCREENS)
+    ============================================================ */
+    /* Touch Device Ergonomics: bigger hit targets & crisp tap feedback */
+    @media (hover: none), (pointer: coarse) {
+      .btn-hud,
+      .skip-btn,
+      .season-pill,
+      .btn-reset,
+      .sort-select,
+      .modal-close,
+      .az-page-btn {
+        min-height: 44px;
+      }
+      .nav-tab {
+        min-height: 48px;
+      }
+      .door-cta {
+        min-height: 48px;
+        padding: 12px 28px;
+      }
+      .az-row {
+        min-height: 56px;
+        padding: 12px 14px;
+      }
+      .archive-card:hover {
+        transform: none;
+        box-shadow: none;
+      }
+      .archive-card:active {
+        transform: scale(0.99);
+        border-color: var(--card-accent, var(--purple));
+        background: var(--bg-card-hover);
+      }
+      .sidebar-action-btn:hover {
+        transform: none;
+      }
+      .sidebar-action-btn:active,
+      .btn-hud:active,
+      .nav-tab:active,
+      .season-pill:active,
+      .az-page-btn:active,
+      .az-row:active {
+        opacity: 0.85;
+        transform: scale(0.98);
+      }
+    }
+
+    /* Tablet Breakpoint (<= 1024px) */
+    @media (max-width: 1024px) {
+      .app-shell {
+        padding: 12px;
+      }
+      .telemetry-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .archive-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .search-row {
+        grid-template-columns: 1fr auto;
+      }
+      .search-input-wrap {
+        grid-column: 1 / -1;
+      }
+      .modal-box {
+        max-width: 94vw;
+        max-height: 90dvh;
+      }
+      .modal-header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+      }
+    }
+
+    /* Mobile & Small Tablet Breakpoint (<= 720px) */
+    @media (max-width: 720px) {
+      .app-shell {
+        padding: 10px 10px calc(18px + env(safe-area-inset-bottom));
+      }
+      .hud-top-bar {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .hud-top-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .hud-top-actions .btn-hud {
+        padding: 10px 6px;
+        font-size: 10px;
+        text-align: center;
+      }
+      .hud-brand-row {
+        padding: 14px 12px;
+        gap: 12px;
+      }
+      .live-counter-box {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .metric-cell {
+        min-width: 0;
+        padding: 8px 10px;
+      }
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-tab {
+        border-bottom: 1px solid var(--border-hairline);
+        font-size: 11px;
+        padding: 12px 8px;
+      }
+      .controls-panel {
+        padding: 12px;
+      }
+      .search-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      /* 16px prevents iOS/Android Safari automatic viewport zoom on focus */
+      #search-input,
+      .sort-select {
+        font-size: 16px;
+        min-height: 46px;
+      }
+      .btn-reset {
+        min-height: 46px;
+      }
+      /* Horizontal swipeable season strip on mobile */
+      .season-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .season-bar-label,
+      .season-pill {
+        flex-shrink: 0;
+      }
+      .archive-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .telemetry-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        padding: 10px;
+      }
+      .telemetry-card {
+        padding: 10px;
+      }
+      .telemetry-card:last-child {
+        grid-column: 1 / -1;
+      }
+      .door-hud-top {
+        font-size: 10px;
+        gap: 8px;
+      }
+      .door-calibration {
+        padding: 14px 20px;
+      }
+      .door-frame {
+        width: 138px;
+        height: 208px;
+      }
+      .boot-body {
+        height: 220px;
+        font-size: 11px;
+        padding: 12px;
+      }
+      .modal-backdrop {
+        padding: 8px;
+        align-items: flex-end;
+      }
+      .modal-box {
+        max-width: 100%;
+        width: 100%;
+        max-height: 92dvh;
+      }
+      .modal-header {
+        padding: 12px 14px;
+        flex-wrap: wrap;
+      }
+      .modal-header h3 {
+        font-size: 13px;
+      }
+      .modal-body {
+        padding: 14px;
+      }
+      .az-row {
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+      }
+      .az-row .code-badge {
+        grid-column: 1 / -1;
+        width: fit-content;
+      }
+      .spec-table td {
+        padding: 8px;
+        font-size: 11px;
+      }
+      .screenshot-grid {
+        grid-template-columns: 1fr;
+      }
+      #toast {
+        left: 12px;
+        right: 12px;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        text-align: center;
+      }
+    }
+
+    /* Compact Phone / Short Landscape Viewport Adaptation */
+    @media (max-width: 400px) {
+      .hud-top-actions {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      #open-sidebar-btn {
+        grid-column: 1 / -1;
+      }
+      .door-frame {
+        width: 124px;
+        height: 186px;
+      }
+    }
+
+    @media (max-height: 680px) {
+      .door-stage {
+        gap: 10px;
+        padding: 8px 0;
+      }
+      .door-frame {
+        width: 124px;
+        height: 184px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Blueprint Scanlines -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Portal Flash Layer -->
+  <div id="portal-flash" aria-hidden="true"></div>
+
+  <!-- Toast Message Box -->
+  <div id="toast" role="status" aria-live="polite">SYSTEM NOTIFICATION</div>
+
+  <!-- ============================================================
+       0. CONSOLE BOOT LOADING SCREEN
+  ============================================================ -->
+  <div id="boot-loader" role="status" aria-label="System Boot Console">
+    <div class="boot-terminal">
+      <div class="boot-header">
+        <span>DORA-INDEX // SYSTEM BOOT CONSOLE</span>
+        <button type="button" class="skip-btn" id="skip-boot-btn">SKIP &gt;&gt;</button>
+      </div>
+      <div class="boot-body" id="boot-console-output"></div>
+      <div class="boot-footer">
+        <div class="boot-status-row">
+          <span id="boot-status-text" style="color: var(--text-muted);">INITIALIZING KERNEL MODULES...</span>
+          <span class="boot-pct" id="boot-pct-text">0%</span>
+        </div>
+        <div class="boot-progress-track">
+          <div class="boot-progress-fill" id="boot-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       1. ANYWHERE DOOR INTRO OVERLAY
+  ============================================================ -->
+  <div id="door-overlay" role="dialog" aria-label="Anywhere Door Portal Entry">
+    <div class="door-hud-top">
+      <div>MATSUSHIBA ROBOT FACTORY ARCHIVE</div>
+      <button type="button" class="skip-btn" id="skip-door-btn">SKIP PORTAL &gt;&gt;</button>
+    </div>
+
+    <div class="door-stage">
+      <!-- Portal Header with Erase-Reveal -->
+      <div class="door-gateway-header">
+        <h2 class="door-gateway-title">
+          <span class="erase-reveal" style="--erase-color: var(--pink); --erase-delay: 0.05s;">
+            <span class="erase-text">DORA-INDEX</span>
+          </span>
+        </h2>
+        <div class="door-gateway-sub">SPATIAL PORTAL ENTRY &amp; INDEXED MEDIA STORAGE MANIFEST</div>
+      </div>
+
+      <div class="door-calibration">
+        <div class="door-frame" id="anywhere-door" title="Click or tap to open Anywhere Door">
+          <div class="door-portal">
+            <div class="door-portal-grid"></div>
+          </div>
+          <div class="door-leaf">
+            <div class="door-panel-top"></div>
+            <div class="door-panel-bottom"></div>
+            <div class="door-knob"></div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="door-cta" id="open-door-btn">OPEN DOOR</button>
+    </div>
+
+    <!-- Live Archive Telemetry Bar (Pinned at Bottom, 5 Columns) -->
+    <section class="telemetry-manifest" aria-label="Live Archive Telemetry">
+      <div class="telemetry-bar-header">
+        <span class="erase-reveal" style="--erase-color: var(--purple); --erase-delay: 0.22s;">
+          <span class="erase-text" style="color: var(--text-main); font-weight: 700;">
+            LIVE ARCHIVE TELEMETRY
+          </span>
+        </span>
+        <span class="live-sync-badge">
+          <span class="live-sync-dot"></span>
+          LIVE SYNC
+        </span>
+      </div>
+
+      <div class="telemetry-grid">
+        <!-- 1. EPISODES -->
+        <div class="telemetry-card" style="--col-accent: #5d60d6; --col-glow: rgba(93, 96, 214, 0.85);">
+          <div class="telemetry-top-accent"></div>
+          <div class="telemetry-heading">
+            <span class="erase-reveal" style="--erase-color: #5d60d6; --erase-delay: 0.32s;">
+              <span class="erase-text">EPISODES</span>
+            </span>
+          </div>
+          <div class="telemetry-number" id="stat-episodes">0</div>
+          <div class="telemetry-sub" id="stat-episodes-size">0 MB</div>
+        </div>
+
+        <!-- 2. MOVIES -->
+        <div class="telemetry-card" style="--col-accent: #ff6b00; --col-glow: rgba(255, 107, 0, 0.85);">
+          <div class="telemetry-top-accent"></div>
+          <div class="telemetry-heading">
+            <span class="erase-reveal" style="--erase-color: #ff6b00; --erase-delay: 0.44s;">
+              <span class="erase-text">MOVIES</span>
+            </span>
+          </div>
+          <div class="telemetry-number" id="stat-movies">0</div>
+          <div class="telemetry-sub" id="stat-movies-size">0 MB // FEATURE FILMS</div>
+        </div>
+
+        <!-- 3. SPECIALS -->
+        <div class="telemetry-card" style="--col-accent: #ff2a85; --col-glow: rgba(255, 42, 133, 0.85);">
+          <div class="telemetry-top-accent"></div>
+          <div class="telemetry-heading">
+            <span class="erase-reveal" style="--erase-color: #ff2a85; --erase-delay: 0.56s;">
+              <span class="erase-text">SPECIALS</span>
+            </span>
+          </div>
+          <div class="telemetry-number" id="stat-specials">0</div>
+          <div class="telemetry-sub" id="stat-specials-size">0 MB</div>
+        </div>
+
+        <!-- 4. TOTAL FILES -->
+        <div class="telemetry-card" style="--col-accent: #ffe600; --col-glow: rgba(255, 230, 0, 0.85);">
+          <div class="telemetry-top-accent"></div>
+          <div class="telemetry-heading">
+            <span class="erase-reveal" style="--erase-color: #ffe600; --erase-delay: 0.68s;">
+              <span class="erase-text">TOTAL FILES</span>
+            </span>
+          </div>
+          <div class="telemetry-number" id="stat-total-files">0</div>
+          <div class="telemetry-sub">VERIFIED ENTRIES</div>
+        </div>
+
+        <!-- 5. TOTAL SIZE -->
+        <div class="telemetry-card" style="--col-accent: #ffe600; --col-bar: linear-gradient(90deg, #ff2a85, #ffe600); --col-glow: rgba(255, 42, 133, 0.85);">
+          <div class="telemetry-top-accent"></div>
+          <div class="telemetry-heading">
+            <span class="erase-reveal" style="--erase-color: #ff2a85; --erase-delay: 0.80s;">
+              <span class="erase-text" style="color: #ffe600;">TOTAL SIZE</span>
+            </span>
+          </div>
+          <div class="telemetry-number" id="stat-total-size">0.0 GB</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       2. MAIN ARCHIVE WORKSPACE
+  ============================================================ -->
+  <div class="app-shell">
+    <!-- Top Blueprint HUD Header -->
+    <header class="hud-header">
+      <div class="hud-top-bar">
+        <div>
+          <span class="status-dot"></span>
+          <span id="sys-online-date">SYS-ONLINE // --</span>
+        </div>
+        <div class="hud-top-actions">
+          <button type="button" class="btn-hud" id="open-schema-btn">{ } JSON SCHEMA</button>
+          <button type="button" class="btn-hud pink-outline" id="replay-door-btn">&#9635; REPLAY DOOR</button>
+          <button type="button" class="btn-hud" id="open-sidebar-btn">&#9776; MENU</button>
+        </div>
+      </div>
+
+      <div class="hud-brand-row">
+        <div>
+          <h1 class="brand-title">DORA-INDEX</h1>
+          <div class="brand-sub">22ND-CENTURY ENGINEERING BLUEPRINT &amp; EPISODE INDEXER</div>
+        </div>
+
+        <div class="live-counter-box">
+          <div class="metric-cell">
+            <div class="metric-label">INDEXED TOTAL</div>
+            <div class="metric-val" id="total-count">00</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label">MATCHING VIEW</div>
+            <div class="metric-val" id="filtered-count" style="color: var(--pink);">00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Primary Navigation Tabs: SEASONS | MOVIES | SPECIALS | SEARCH -->
+      <nav class="nav-tabs" aria-label="Archive Sections">
+        <button type="button" class="nav-tab active" data-tab="seasons">
+          SEASONS <span class="tab-count" id="count-seasons">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="movies">
+          MOVIES <span class="tab-count" id="count-movies">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="specials">
+          SPECIALS <span class="tab-count" id="count-specials">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="search">
+          SEARCH <span class="tab-count" id="count-all">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ============================================================
+         3. INDEXER WORKSPACE (SEASONS / MOVIES / SPECIALS / SEARCH)
+    ============================================================ -->
+    <main id="indexer-section">
+      <section class="controls-panel hatch-bg">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <span class="search-prefix">&gt;_</span>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="SEARCH BY TITLE, CHARACTER, DESCRIPTION, GADGET, OR TAG (EMOTIONAL, HORROR)..."
+              autocomplete="off"
+            />
+          </div>
+          <select id="sort-tag-select" class="sort-select" aria-label="Sort or Filter by Tag">
+            <option value="ALL">SORT BY TAG: ALL TAGS</option>
+          </select>
+          <button type="button" class="btn-reset" id="reset-filters-btn">RESET [X]</button>
+        </div>
+      </section>
+
+      <!-- Season Selector Bar (Visible on SEASONS tab, auto-populated from ARCHIVE_DATA) -->
+      <div class="season-bar" id="season-bar" aria-label="Filter by Season">
+        <span class="season-bar-label">SELECT SEASON:</span>
+        <button type="button" class="season-pill active" data-season="ALL">ALL SEASONS</button>
+      </div>
+
+      <!-- Archive Grid -->
+      <section class="archive-grid" id="archive-grid" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <!-- ============================================================
+       4. TECHNICAL DOSSIER MODAL
+  ============================================================ -->
+  <div class="modal-backdrop" id="dossier-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="dossier-code-title">DOSSIER // EP-001</h3>
+        <button type="button" class="modal-close" id="close-dossier-btn">CLOSE [ESC]</button>
+      </div>
+      <div class="modal-body" id="dossier-body"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       5. JSON SCHEMA MODAL
+  ============================================================ -->
+  <div class="modal-backdrop" id="schema-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>RAW ARCHIVE JSON SCHEMA // DORA-INDEX</h3>
+        <button type="button" class="modal-close" id="close-schema-btn">CLOSE [ESC]</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span style="font-size:11px; color:var(--text-muted);" id="schema-count-label">LIVE EMBEDDED DATASET (0 ENTRIES)</span>
+          <button type="button" class="btn-hud" id="copy-schema-btn">COPY JSON TO CLIPBOARD</button>
+        </div>
+        <pre class="json-pre" id="schema-json-pre"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       6. SLIDE-OUT COMMAND SIDEBAR & MODALS
+  ============================================================ -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <aside class="command-sidebar" id="command-sidebar" aria-label="Archive Command Sidebar">
+    <div class="sidebar-header">
+      <h2 class="sidebar-title">SYS MENU // NAV</h2>
+      <button type="button" class="sidebar-close-btn" id="close-sidebar-btn">CLOSE [X]</button>
+    </div>
+    <div class="sidebar-body">
+      <div class="sidebar-section-label">PORTAL &amp; ARCHIVE TOOLS</div>
+
+      <button type="button" class="sidebar-action-btn accent-pink" id="sidebar-replay-door-btn">
+        <span>&#9635; REPLAY DOOR</span>
+        <span>&rarr;</span>
+      </button>
+
+      <button type="button" class="sidebar-action-btn" id="sidebar-inspect-db-btn">
+        <span>&#9638; INSPECT DATABASE</span>
+        <span>&rarr;</span>
+      </button>
+
+      <button type="button" class="sidebar-action-btn accent-yellow" id="sidebar-az-viewer-btn">
+        <span>A-Z VIEWER</span>
+        <span>&rarr;</span>
+      </button>
+    </div>
+    <div class="sidebar-footer" id="sidebar-footer-sync">
+      DB SYNC: LIVE // READY
+    </div>
+  </aside>
+
+  <!-- Inspect Database Modal -->
+  <div class="modal-backdrop" id="db-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>INSPECT DATABASE // LIVE SYNC</h3>
+        <button type="button" class="modal-close" id="close-db-btn">CLOSE [ESC]</button>
+      </div>
+      <div class="modal-body" id="db-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- A to Z Viewer Modal (10 entries per page) -->
+  <div class="modal-backdrop" id="az-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>A-Z VIEWER // ALL ENTRIES</h3>
+        <button type="button" class="modal-close" id="close-az-btn">CLOSE [ESC]</button>
+      </div>
+      <div class="modal-body" id="az-modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       EMBEDDED JSON ARCHIVE DATASET (CLEAN SLATE — READY FOR REAL DATA)
+       Only entries with a `subparts` array render as SuPa 1 / SuPa 2.
+
+       ENTRY TEMPLATE:
+       {
+         id: 1,
+         code: "EP-001",          // or "MV-001" / "SP-001"
+         season: "S1",            // required for category: "episodes"
+         title: "Episode Title",
+         category: "episodes",    // "episodes" | "movies" | "specials"
+         duration: "11m",
+         fileSize: "235 MB",
+         featuredGadget: "Anywhere Door",
+         characters: ["Doraemon", "Nobita"],
+         tags: ["Adventure", "Comedy"],
+         plot: "Short description here.",
+         screenshots: [],         // optional image URLs for single-part entries
+         // Optional: add `subparts` ONLY for multi-part episodes/movies/specials
+         // subparts: [
+         //   { label: "SuPa 1", title: "Part 1 Title", plot: "...", screenshots: [] },
+         //   { label: "SuPa 2", title: "Part 2 Title", plot: "...", screenshots: [] }
+         // ]
+       }
+    ============================================================ */
+    const ARCHIVE_DATA = [];
+
+    const ALL_TAGS = [
+      "Horror", "Emotional", "Sci-Fi", "Adventure", "Comedy",
+      "Time Travel", "Mecha", "Mystery", "Action", "Family",
+      "Sky", "Origin", "Fantasy"
+    ];
+
+    /* ============================================================
+       LIVE ARCHIVE METRICS HELPER (SINGLE SOURCE OF TRUTH)
+    ============================================================ */
+    function parseSizeToMB(sizeStr) {
+      if (!sizeStr) return 0;
+      const match = String(sizeStr).match(/([\d.]+)\s*(GB|MB)/i);
+      if (!match) return 0;
+      const num = parseFloat(match[1]);
+      return match[2].toUpperCase() === "GB" ? num * 1024 : num;
+    }
+
+    function formatMB(mb) {
+      return mb >= 1024 ? `${(mb / 1024).toFixed(2)} GB` : `${Math.round(mb)} MB`;
+    }
+
+    function getArchiveStats() {
+      const episodes = ARCHIVE_DATA.filter(i => i.category === "episodes");
+      const movies = ARCHIVE_DATA.filter(i => i.category === "movies");
+      const specials = ARCHIVE_DATA.filter(i => i.category === "specials");
+      const epMB = episodes.reduce((sum, i) => sum + parseSizeToMB(i.fileSize), 0);
+      const movMB = movies.reduce((sum, i) => sum + parseSizeToMB(i.fileSize), 0);
+      const spMB = specials.reduce((sum, i) => sum + parseSizeToMB(i.fileSize), 0);
+      const totalMB = epMB + movMB + spMB;
+      const seasonKeys = [...new Set(episodes.map(i => i.season).filter(Boolean))].sort((a, b) =>
+        a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" })
+      );
+      return {
+        episodes,
+        movies,
+        specials,
+        epMB,
+        movMB,
+        spMB,
+        totalMB,
+        totalGB: Number((totalMB / 1024).toFixed(1)),
+        seasonKeys
+      };
+    }
+
+    /* ============================================================
+       APPLICATION STATE
+    ============================================================ */
+    const state = {
+      activeTab: "seasons", // seasons | movies | specials | search
+      activeSeason: "ALL",  // ALL | S1 | S2 | ...
+      searchQuery: "",
+      selectedTag: "ALL"
+    };
+
+    /* ============================================================
+       DYNAMIC CURRENT DATE IN TOP STATUS BAR
+    ============================================================ */
+    function setCurrentSystemDate() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      const el = document.getElementById("sys-online-date");
+      if (el) {
+        el.textContent = `SYS-ONLINE // ${yyyy}-${mm}-${dd}`;
+      }
+    }
+
+    /* ============================================================
+       TOAST NOTIFICATION HELPER (NO alert())
+    ============================================================ */
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    /* ============================================================
+       0. RANDOMIZED SYSTEM BOOT CONSOLE LOGIC
+    ============================================================ */
+    const bootLoader = document.getElementById("boot-loader");
+    const bootOutput = document.getElementById("boot-console-output");
+    const bootStatusText = document.getElementById("boot-status-text");
+    const bootPctText = document.getElementById("boot-pct-text");
+    const bootProgressFill = document.getElementById("boot-progress-fill");
+
+    let bootTimers = [];
+    let bootCompleted = false;
+
+    function randHex(len) {
+      let out = "";
+      const chars = "0123456789ABCDEF";
+      for (let i = 0; i < len; i++) {
+        out += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return out;
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function finishBootSequence() {
+      if (bootCompleted) return;
+      bootCompleted = true;
+      bootTimers.forEach(t => clearTimeout(t));
+      bootTimers = [];
+      bootPctText.textContent = "100%";
+      bootProgressFill.style.width = "100%";
+      bootStatusText.textContent = "BOOT COMPLETE // HANDING OFF TO PORTAL...";
+      bootLoader.classList.add("hidden-boot");
+      setTimeout(() => bootLoader.classList.add("is-gone"), 500);
+      playDoorIntroAnimations();
+    }
+
+    function runBootConsole() {
+      bootCompleted = false;
+      bootOutput.innerHTML = "";
+      bootPctText.textContent = "0%";
+      bootProgressFill.style.width = "0%";
+
+      const stats = getArchiveStats();
+
+      const fixedStart = [
+        { tag: "BOOT", cls: "boot-tag-boot", text: `Initializing DORA-INDEX core kernel v2.${randInt(4, 9)}...` },
+        { tag: "MEM ", cls: "boot-tag-mem",  text: `Allocating 0x${randHex(8)} spatial buffer... <span class="boot-ok">OK</span>` }
+      ];
+
+      const middlePool = [
+        { tag: "FS  ", cls: "boot-tag-sys",  text: `Mounting archive partition /mnt/dora-vault... ${randInt(11, 48)}ms` },
+        { tag: "IDX ", cls: "boot-tag-idx",  text: `Scanning EPISODES index table (${stats.episodes.length} nodes)... <span class="boot-ok">VERIFIED</span>` },
+        { tag: "IDX ", cls: "boot-tag-idx",  text: `Scanning MOVIES catalog (${stats.movies.length} entries)... <span class="boot-ok">VERIFIED</span>` },
+        { tag: "IDX ", cls: "boot-tag-idx",  text: `Scanning SPECIALS manifest (${stats.specials.length} entries)... <span class="boot-ok">VERIFIED</span>` },
+        { tag: "HASH", cls: "boot-tag-mem",  text: `CRC32 integrity check 0x${randHex(6)} ... <span class="boot-ok">PASS</span>` },
+        { tag: "PORT", cls: "boot-tag-idx",  text: `Calibrating Dokodemo-01 spatial hinges... <span class="boot-ok">READY</span>` },
+        { tag: "NET ", cls: "boot-tag-sys",  text: `Probing Matsushiba relay node #${randInt(10, 99)} (${randInt(3, 19)}ms)... <span class="boot-ok">SYNC</span>` },
+        { tag: "SECT", cls: "boot-tag-mem",  text: `Verifying sector block 0x${randHex(4)}..0x${randHex(4)}... <span class="boot-ok">CLEAN</span>` }
+      ];
+
+      for (let i = middlePool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [middlePool[i], middlePool[j]] = [middlePool[j], middlePool[i]];
+      }
+
+      const finalLine = {
+        tag: "SYNC",
+        cls: "boot-tag-idx",
+        text: `Telemetry daemon linked // ${formatMB(stats.totalMB)} online <span class="boot-ok">[READY]</span>`
+      };
+
+      const lines = [...fixedStart, ...middlePool.slice(0, 6), finalLine];
+      const cursorEl = document.createElement("span");
+      cursorEl.className = "boot-cursor";
+
+      let elapsed = 100;
+      lines.forEach((line, idx) => {
+        const stepDelay = randInt(150, 250);
+        elapsed += stepDelay;
+        const pct = Math.min(99, Math.round(((idx + 1) / lines.length) * 100));
+
+        const t = setTimeout(() => {
+          if (bootCompleted) return;
+          if (cursorEl.parentNode) cursorEl.parentNode.removeChild(cursorEl);
+
+          const p = document.createElement("p");
+          p.className = "boot-line";
+          p.innerHTML = `<span class="${line.cls}">[${line.tag}]</span> ${line.text}`;
+          p.appendChild(cursorEl);
+          bootOutput.appendChild(p);
+          bootOutput.scrollTop = bootOutput.scrollHeight;
+
+          bootPctText.textContent = `${pct}%`;
+          bootProgressFill.style.width = `${pct}%`;
+          bootStatusText.textContent = idx === lines.length - 1
+            ? "ALL SUBSYSTEMS ONLINE // LAUNCHING PORTAL"
+            : `EXECUTING STAGE ${idx + 1}/${lines.length}...`;
+        }, elapsed);
+        bootTimers.push(t);
+      });
+
+      const endTimer = setTimeout(() => {
+        finishBootSequence();
+      }, elapsed + 300);
+      bootTimers.push(endTimer);
+    }
+
+    document.getElementById("skip-boot-btn").addEventListener("click", finishBootSequence);
+
+    /* ============================================================
+       1. ANYWHERE DOOR INTRO ANIMATION + TELEMETRY COUNTERS
+    ============================================================ */
+    const doorOverlay = document.getElementById("door-overlay");
+    const doorFrame = document.getElementById("anywhere-door");
+    const portalFlash = document.getElementById("portal-flash");
+
+    function getTelemetryTargets() {
+      const stats = getArchiveStats();
+      return [
+        { id: "stat-episodes", target: stats.episodes.length, decimals: 0, suffix: "", delay: 320, duration: 1100 },
+        { id: "stat-movies", target: stats.movies.length, decimals: 0, suffix: "", delay: 440, duration: 950 },
+        { id: "stat-specials", target: stats.specials.length, decimals: 0, suffix: "", delay: 560, duration: 950 },
+        { id: "stat-total-files", target: ARCHIVE_DATA.length, decimals: 0, suffix: "", delay: 680, duration: 1200 },
+        { id: "stat-total-size", target: stats.totalGB, decimals: 1, suffix: " GB", delay: 800, duration: 1300 }
+      ];
+    }
+
+    function syncTelemetrySublabels() {
+      const stats = getArchiveStats();
+      const epSub = document.getElementById("stat-episodes-size");
+      const movSub = document.getElementById("stat-movies-size");
+      const spSub = document.getElementById("stat-specials-size");
+      if (epSub) epSub.textContent = formatMB(stats.epMB);
+      if (movSub) movSub.textContent = `${formatMB(stats.movMB)} // FEATURE FILMS`;
+      if (spSub) spSub.textContent = formatMB(stats.spMB);
+    }
+
+    let activeCounterRafs = [];
+    let activeCounterTimers = [];
+    let doorHideTimer = null;
+
+    function clearTelemetryAnimations() {
+      activeCounterRafs.forEach(id => cancelAnimationFrame(id));
+      activeCounterTimers.forEach(id => clearTimeout(id));
+      activeCounterRafs = [];
+      activeCounterTimers = [];
+    }
+
+    function animateTelemetryNumber(cfg) {
+      const el = document.getElementById(cfg.id);
+      if (!el) return;
+      el.textContent = cfg.decimals ? `0.0${cfg.suffix}` : `0${cfg.suffix}`;
+
+      const timer = setTimeout(() => {
+        const start = performance.now();
+        function step(now) {
+          const elapsed = now - start;
+          const progress = Math.min(1, elapsed / cfg.duration);
+          const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+
+          let val = cfg.target * eased;
+          if (progress < 0.65 && cfg.target > 0) {
+            const jitter = (Math.random() - 0.5) * (cfg.target * 0.14);
+            val = Math.max(0, Math.min(cfg.target * 1.15, val + jitter));
+          }
+          if (progress >= 1) val = cfg.target;
+
+          const formatted = cfg.decimals > 0
+            ? val.toFixed(cfg.decimals)
+            : Math.round(val).toLocaleString("en-US");
+          el.textContent = `${formatted}${cfg.suffix}`;
+
+          if (progress < 1) {
+            activeCounterRafs.push(requestAnimationFrame(step));
+          }
+        }
+        activeCounterRafs.push(requestAnimationFrame(step));
+      }, cfg.delay);
+
+      activeCounterTimers.push(timer);
+    }
+
+    function playDoorIntroAnimations() {
+      clearTelemetryAnimations();
+      syncTelemetrySublabels();
+      doorOverlay.classList.remove("play-erase");
+      void doorOverlay.offsetWidth;
+      doorOverlay.classList.add("play-erase");
+      getTelemetryTargets().forEach(animateTelemetryNumber);
+    }
+
+    function hideDoorOverlay(immediate = false) {
+      clearTimeout(doorHideTimer);
+      doorOverlay.classList.add("hidden-overlay");
+      if (immediate) {
+        doorOverlay.classList.add("is-gone");
+      } else {
+        doorHideTimer = setTimeout(() => {
+          doorOverlay.classList.add("is-gone");
+        }, 700);
+      }
+    }
+
+    function triggerDoorOpen() {
+      if (doorFrame.classList.contains("opening")) return;
+      doorFrame.classList.add("opening");
+      setTimeout(() => portalFlash.classList.add("active"), 450);
+      setTimeout(() => {
+        hideDoorOverlay(false);
+        portalFlash.classList.remove("active");
+        showToast("PORTAL SYNCED // WELCOME TO DORA-INDEX");
+      }, 850);
+    }
+
+    function replayDoorIntro() {
+      clearTimeout(doorHideTimer);
+      doorFrame.classList.remove("opening");
+      doorOverlay.classList.remove("is-gone");
+      void doorOverlay.offsetWidth;
+      doorOverlay.classList.remove("hidden-overlay");
+      playDoorIntroAnimations();
+    }
+
+    document.getElementById("anywhere-door").addEventListener("click", triggerDoorOpen);
+    document.getElementById("open-door-btn").addEventListener("click", triggerDoorOpen);
+    document.getElementById("skip-door-btn").addEventListener("click", () => {
+      hideDoorOverlay(true);
+    });
+    document.getElementById("replay-door-btn").addEventListener("click", replayDoorIntro);
+
+    /* ============================================================
+       2. NAVIGATION & TAB SWITCHING
+    ============================================================ */
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+
+      const seasonBar = document.getElementById("season-bar");
+      if (seasonBar) {
+        seasonBar.style.display = tabName === "seasons" ? "flex" : "none";
+      }
+
+      renderArchiveGrid();
+    }
+
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    function buildSeasonPills() {
+      const seasonBar = document.getElementById("season-bar");
+      if (!seasonBar) return;
+      const { seasonKeys } = getArchiveStats();
+
+      seasonBar.innerHTML = `<span class="season-bar-label">SELECT SEASON:</span>`;
+      const keys = ["ALL", ...seasonKeys];
+      if (!keys.includes(state.activeSeason)) state.activeSeason = "ALL";
+
+      keys.forEach(sk => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `season-pill${sk === state.activeSeason ? " active" : ""}`;
+        btn.dataset.season = sk;
+        btn.textContent = sk === "ALL" ? "ALL SEASONS" : sk;
+        btn.addEventListener("click", () => {
+          state.activeSeason = sk;
+          seasonBar.querySelectorAll(".season-pill").forEach(p => {
+            p.classList.toggle("active", p.dataset.season === state.activeSeason);
+          });
+          renderArchiveGrid();
+        });
+        seasonBar.appendChild(btn);
+      });
+    }
+
+    /* ============================================================
+       3. CONTROLS, COUNTERS & SEARCH / TAG SORT RENDERING
+    ============================================================ */
+    function initControls() {
+      const sortSelect = document.getElementById("sort-tag-select");
+      ALL_TAGS.forEach(tg => {
+        const opt = document.createElement("option");
+        opt.value = tg;
+        opt.textContent = `TAG: #${tg.toUpperCase()}`;
+        sortSelect.appendChild(opt);
+      });
+
+      const stats = getArchiveStats();
+
+      document.getElementById("total-count").textContent = String(ARCHIVE_DATA.length).padStart(2, "0");
+      document.getElementById("count-seasons").textContent = stats.episodes.length;
+      document.getElementById("count-movies").textContent = stats.movies.length;
+      document.getElementById("count-specials").textContent = stats.specials.length;
+      document.getElementById("count-all").textContent = ARCHIVE_DATA.length;
+
+      buildSeasonPills();
+      syncTelemetrySublabels();
+    }
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value.trim().toLowerCase();
+      renderArchiveGrid();
+    });
+
+    document.getElementById("sort-tag-select").addEventListener("change", (e) => {
+      state.selectedTag = e.target.value;
+      renderArchiveGrid();
+    });
+
+    document.getElementById("reset-filters-btn").addEventListener("click", () => {
+      state.searchQuery = "";
+      state.selectedTag = "ALL";
+      state.activeSeason = "ALL";
+      document.getElementById("search-input").value = "";
+      document.getElementById("sort-tag-select").value = "ALL";
+      document.querySelectorAll(".season-pill").forEach(p => {
+        p.classList.toggle("active", p.dataset.season === "ALL");
+      });
+      renderArchiveGrid();
+      showToast("FILTERS CLEARED");
+    });
+
+    function getCategoryAccent(cat) {
+      if (cat === "specials") return "var(--pink)";
+      if (cat === "movies") return "var(--orange)";
+      return "var(--purple)";
+    }
+
+    function getFooterLabel(item) {
+      if (item.category === "episodes") return item.season.toUpperCase();
+      if (item.category === "movies") return "MOVIE";
+      return "SPECIAL";
+    }
+
+    function getTagChipClass(tag) {
+      if (tag === "Horror") return "mini-chip tag-chip-horror";
+      if (tag === "Emotional") return "mini-chip tag-chip-emotional";
+      return "mini-chip";
+    }
+
+    function renderArchiveGrid() {
+      const grid = document.getElementById("archive-grid");
+      grid.innerHTML = "";
+
+      const filtered = ARCHIVE_DATA.filter(item => {
+        if (state.activeTab === "seasons") {
+          if (item.category !== "episodes") return false;
+          if (state.activeSeason !== "ALL" && item.season !== state.activeSeason) return false;
+        } else if (state.activeTab === "movies") {
+          if (item.category !== "movies") return false;
+        } else if (state.activeTab === "specials") {
+          if (item.category !== "specials") return false;
+        }
+        // On "search" tab, include all categories
+
+        if (state.selectedTag !== "ALL" && !item.tags.includes(state.selectedTag)) {
+          return false;
+        }
+
+        if (state.searchQuery) {
+          const hay = [
+            item.code,
+            item.title,
+            item.featuredGadget,
+            item.plot,
+            item.tags.join(" "),
+            item.characters.join(" "),
+            item.season || "",
+            item.category
+          ].join(" ").toLowerCase();
+          if (!hay.includes(state.searchQuery)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("filtered-count").textContent = String(filtered.length).padStart(2, "0");
+
+      if (filtered.length === 0) {
+        const isDatabaseEmpty = ARCHIVE_DATA.length === 0;
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:16px; color:var(--pink); font-weight:700; margin-bottom:6px;">
+              ${isDatabaseEmpty ? "[ ARCHIVE READY // 0 ENTRIES INDEXED ]" : "[ NO MATCHING RECORDS ]"}
+            </div>
+            <div style="font-size:12px;">
+              ${isDatabaseEmpty ? "ADD REAL EPISODES, MOVIES, OR SPECIALS INTO ARCHIVE_DATA TO POPULATE." : "TRY CLEARING SEARCH / TAG FILTERS OR SWITCHING TABS."}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const accent = getCategoryAccent(item.category);
+        const card = document.createElement("article");
+        card.className = "archive-card";
+        card.style.setProperty("--card-accent", accent);
+        card.innerHTML = `
+          <div class="card-top-bar"></div>
+          <div class="card-body">
+            <div class="card-meta-row">
+              <span class="code-badge">${item.code}</span>
+              <span class="era-badge">${item.duration} // ${item.fileSize}</span>
+            </div>
+            <h3 class="card-title">${item.title}</h3>
+            <p class="card-plot">${item.plot}</p>
+            <div class="gadget-pill">&#9670; ${item.featuredGadget.toUpperCase()}</div>
+            <div class="char-chips">
+              ${item.tags.map(t => `<span class="${getTagChipClass(t)}">#${t.toUpperCase()}</span>`).join("")}
+            </div>
+          </div>
+          <div class="card-footer">
+            <span style="color:var(--text-muted);">${getFooterLabel(item)}</span>
+            <span class="inspect-link">INSPECT DOSSIER &rarr;</span>
+          </div>
+        `;
+        card.addEventListener("click", () => openDossierModal(item));
+        grid.appendChild(card);
+      });
+    }
+
+    /* ============================================================
+       4. TECHNICAL DOSSIER MODAL & JSON SCHEMA MODAL
+    ============================================================ */
+    const dossierModal = document.getElementById("dossier-modal");
+    const schemaModal = document.getElementById("schema-modal");
+    const commandSidebar = document.getElementById("command-sidebar");
+    const sidebarBackdrop = document.getElementById("sidebar-backdrop");
+    const dbModal = document.getElementById("db-modal");
+    const azModal = document.getElementById("az-modal");
+
+    function syncBodyScrollLock() {
+      const anyModalOpen =
+        dossierModal.classList.contains("open") ||
+        schemaModal.classList.contains("open") ||
+        dbModal.classList.contains("open") ||
+        azModal.classList.contains("open") ||
+        (commandSidebar.classList.contains("open") && window.innerWidth <= 1024);
+      document.body.classList.toggle("scroll-locked", anyModalOpen);
+    }
+
+    function renderScreenshotSlots(screenshots, slotLabelPrefix) {
+      const list = Array.isArray(screenshots) && screenshots.length > 0 ? screenshots : [null, null];
+      return `
+        <div class="screenshot-section-label">SCREENSHOTS</div>
+        <div class="screenshot-grid">
+          ${list.map((src, idx) => src
+            ? `<div class="screenshot-slot"><img src="${src}" alt="${slotLabelPrefix} screenshot ${idx + 1}" onerror="this.parentElement.innerHTML='<span>[ IMAGE FAILED ]</span>';" /></div>`
+            : `<div class="screenshot-slot"><span>[ ${slotLabelPrefix} // SHOT 0${idx + 1} ]</span><span>NO CAPTURE YET</span></div>`
+          ).join("")}
+        </div>
+      `;
+    }
+
+    function openDossierModal(item) {
+      document.getElementById("dossier-code-title").textContent = `DOSSIER // ${item.code} — ${getFooterLabel(item)}`;
+      const body = document.getElementById("dossier-body");
+      const hasSubparts = Array.isArray(item.subparts) && item.subparts.length > 0;
+
+      const contentSection = hasSubparts
+        ? `
+          <div class="subparts-wrap">
+            ${item.subparts.map(sp => `
+              <div class="subpart-block">
+                <div class="subpart-header">
+                  <span class="subpart-badge">${sp.label}</span>
+                  ${sp.title ? `<h4 class="subpart-title">${sp.title}</h4>` : ""}
+                </div>
+                <p style="margin:0; font-size:13px; line-height:1.65; color:var(--text-main); border-left:3px solid var(--purple); padding-left:12px;">
+                  ${sp.plot}
+                </p>
+                ${renderScreenshotSlots(sp.screenshots, sp.label.toUpperCase())}
+              </div>
+            `).join("")}
+          </div>
+        `
+        : `
+          <p style="margin:0; font-size:13px; line-height:1.65; color:var(--text-main); border-left:3px solid var(--purple); padding-left:12px;">
+            ${item.plot}
+          </p>
+          ${renderScreenshotSlots(item.screenshots, item.code)}
+        `;
+
+      body.innerHTML = `
+        <h2 style="margin:0; font-family:var(--font-display); color:#fff; font-size:22px;">${item.title}</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <span class="code-badge" style="--card-accent:${getCategoryAccent(item.category)}">${item.code}</span>
+          <span class="era-badge">${getFooterLabel(item)}</span>
+          <span class="era-badge">RUNTIME: ${item.duration}</span>
+          <span class="era-badge" style="color:var(--yellow); border-color:var(--yellow);">SIZE: ${item.fileSize}</span>
+        </div>
+        ${contentSection}
+        <table class="spec-table">
+          <tr><td>FEATURED GADGET</td><td style="color:var(--yellow); font-weight:700;">${item.featuredGadget}</td></tr>
+          <tr><td>FILE SIZE</td><td style="color:var(--pink); font-weight:700;">${item.fileSize}</td></tr>
+          <tr><td>TAGS</td><td>${item.tags.map(t => "#" + t.toUpperCase()).join("  ")}</td></tr>
+        </table>
+      `;
+
+      dossierModal.classList.add("open");
+      syncBodyScrollLock();
+    }
+
+    document.getElementById("close-dossier-btn").addEventListener("click", () => {
+      dossierModal.classList.remove("open");
+      syncBodyScrollLock();
+    });
+    dossierModal.addEventListener("click", (e) => {
+      if (e.target === dossierModal) {
+        dossierModal.classList.remove("open");
+        syncBodyScrollLock();
+      }
+    });
+
+    document.getElementById("open-schema-btn").addEventListener("click", () => {
+      document.getElementById("schema-count-label").textContent = `LIVE EMBEDDED DATASET (${ARCHIVE_DATA.length} ENTRIES)`;
+      document.getElementById("schema-json-pre").textContent = JSON.stringify(ARCHIVE_DATA, null, 2);
+      schemaModal.classList.add("open");
+      syncBodyScrollLock();
+    });
+    document.getElementById("close-schema-btn").addEventListener("click", () => {
+      schemaModal.classList.remove("open");
+      syncBodyScrollLock();
+    });
+    schemaModal.addEventListener("click", (e) => {
+      if (e.target === schemaModal) {
+        schemaModal.classList.remove("open");
+        syncBodyScrollLock();
+      }
+    });
+    document.getElementById("copy-schema-btn").addEventListener("click", () => {
+      const text = JSON.stringify(ARCHIVE_DATA, null, 2);
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("JSON SCHEMA COPIED TO CLIPBOARD");
+      } catch (err) {
+        showToast("COPY FAILED — SELECT MANUALLY");
+      }
+      document.body.removeChild(ta);
+    });
+
+    /* ============================================================
+       5. COMMAND SIDEBAR (DESKTOP PUSH / MOBILE & TABLET WINDOW)
+    ============================================================ */
+    let azCurrentPage = 1;
+    const AZ_PER_PAGE = 10;
+
+    function openSidebar() {
+      commandSidebar.classList.add("open");
+      sidebarBackdrop.classList.add("open");
+      document.body.classList.add("sidebar-open");
+      const footer = document.getElementById("sidebar-footer-sync");
+      if (footer) {
+        footer.textContent = `DB SYNC: ${ARCHIVE_DATA.length} ENTRIES LIVE`;
+      }
+      syncBodyScrollLock();
+    }
+
+    function closeSidebar() {
+      commandSidebar.classList.remove("open");
+      sidebarBackdrop.classList.remove("open");
+      document.body.classList.remove("sidebar-open");
+      syncBodyScrollLock();
+    }
+
+    document.getElementById("open-sidebar-btn").addEventListener("click", () => {
+      if (commandSidebar.classList.contains("open")) {
+        closeSidebar();
+      } else {
+        openSidebar();
+      }
+    });
+    document.getElementById("close-sidebar-btn").addEventListener("click", closeSidebar);
+    sidebarBackdrop.addEventListener("click", closeSidebar);
+
+    // Sidebar Action 1: Replay Door
+    document.getElementById("sidebar-replay-door-btn").addEventListener("click", () => {
+      closeSidebar();
+      replayDoorIntro();
+    });
+
+    // Sidebar Action 2: Inspect Database (Live Synced Details)
+    function openInspectDatabaseModal() {
+      const { episodes, movies, specials, seasonKeys, totalMB, epMB, movMB, spMB } = getArchiveStats();
+      const subpartCount = ARCHIVE_DATA.filter(i => Array.isArray(i.subparts) && i.subparts.length > 0).length;
+
+      const body = document.getElementById("db-modal-body");
+      body.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span style="font-size:11px; color:var(--text-muted); letter-spacing:0.1em;">
+            REAL-TIME BREAKDOWN SYNCED FROM ARCHIVE_DATA
+          </span>
+          <span class="db-sync-pill"><span class="live-sync-dot"></span> SYNCED</span>
+        </div>
+
+        <div class="db-stat-grid">
+          <div class="db-stat-card" style="--db-accent: var(--purple);">
+            <span class="db-stat-label">EPISODES</span>
+            <span class="db-stat-val">${episodes.length}</span>
+            <span class="db-stat-label">${formatMB(epMB)}</span>
+          </div>
+          <div class="db-stat-card" style="--db-accent: var(--purple);">
+            <span class="db-stat-label">SEASONS</span>
+            <span class="db-stat-val">${seasonKeys.length}</span>
+            <span class="db-stat-label">${seasonKeys.length ? seasonKeys.join(" / ") : "NONE YET"}</span>
+          </div>
+          <div class="db-stat-card" style="--db-accent: var(--orange);">
+            <span class="db-stat-label">MOVIES</span>
+            <span class="db-stat-val">${movies.length}</span>
+            <span class="db-stat-label">${formatMB(movMB)}</span>
+          </div>
+          <div class="db-stat-card" style="--db-accent: var(--pink);">
+            <span class="db-stat-label">SPECIALS</span>
+            <span class="db-stat-val">${specials.length}</span>
+            <span class="db-stat-label">${formatMB(spMB)}</span>
+          </div>
+        </div>
+
+        <table class="spec-table">
+          <tr><td>TOTAL SYNCED ENTRIES</td><td style="color:var(--yellow); font-weight:700;">${ARCHIVE_DATA.length}</td></tr>
+          <tr><td>DATASET TOTAL SIZE</td><td style="color:var(--yellow); font-weight:700;">${formatMB(totalMB)}</td></tr>
+          <tr><td>ENTRIES WITH SuPa SUBPARTS</td><td>${subpartCount}</td></tr>
+          ${seasonKeys.map(sk => {
+            const list = episodes.filter(e => e.season === sk);
+            const mb = list.reduce((s, e) => s + parseSizeToMB(e.fileSize), 0);
+            return `<tr><td>${sk} BREAKDOWN</td><td>${list.length} EPISODES // ${formatMB(mb)}</td></tr>`;
+          }).join("")}
+        </table>
+      `;
+
+      dbModal.classList.add("open");
+      syncBodyScrollLock();
+    }
+
+    document.getElementById("sidebar-inspect-db-btn").addEventListener("click", () => {
+      closeSidebar();
+      openInspectDatabaseModal();
+    });
+    document.getElementById("close-db-btn").addEventListener("click", () => {
+      dbModal.classList.remove("open");
+      syncBodyScrollLock();
+    });
+    dbModal.addEventListener("click", (e) => {
+      if (e.target === dbModal) {
+        dbModal.classList.remove("open");
+        syncBodyScrollLock();
+      }
+    });
+
+    // Sidebar Action 3: A to Z Viewer (10 entries per page)
+    function renderAZViewerPage(page) {
+      const sorted = [...ARCHIVE_DATA].sort((a, b) => a.title.localeCompare(b.title));
+      const totalPages = Math.max(1, Math.ceil(sorted.length / AZ_PER_PAGE));
+      azCurrentPage = Math.min(Math.max(1, page), totalPages);
+
+      const start = (azCurrentPage - 1) * AZ_PER_PAGE;
+      const slice = sorted.slice(start, start + AZ_PER_PAGE);
+
+      const body = document.getElementById("az-modal-body");
+
+      if (sorted.length === 0) {
+        body.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:15px; color:var(--pink); font-weight:700; margin-bottom:6px;">[ NO ENTRIES INDEXED YET ]</div>
+            <div style="font-size:12px;">A-Z VIEWER WILL AUTO-POPULATE ONCE REAL DATA IS ADDED TO ARCHIVE_DATA.</div>
+          </div>
+        `;
+        return;
+      }
+
+      body.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:11px; color:var(--text-muted);">
+          <span>SORTED ALPHABETICALLY (A &rarr; Z) // SHOWING ${start + 1}–${start + slice.length} OF ${sorted.length}</span>
+          <span style="color:var(--yellow);">PAGE ${azCurrentPage} / ${totalPages}</span>
+        </div>
+
+        <div class="az-list" id="az-list-container">
+          ${slice.map(item => `
+            <div class="az-row" data-id="${item.id}">
+              <span class="code-badge" style="--card-accent:${getCategoryAccent(item.category)}">${item.code}</span>
+              <div>
+                <div class="az-title">${item.title}</div>
+                <div style="font-size:10px; color:var(--text-muted);">${item.featuredGadget.toUpperCase()}</div>
+              </div>
+              <div class="az-meta">
+                <div style="color:#fff;">${getFooterLabel(item)}</div>
+                <div>${item.fileSize}</div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="az-pagination">
+          <button type="button" class="az-page-btn" id="az-prev-btn" ${azCurrentPage === 1 ? "disabled" : ""}>&larr; PREV</button>
+          <div class="az-page-btns">
+            ${Array.from({ length: totalPages }, (_, i) => i + 1).map(p => `
+              <button type="button" class="az-page-btn ${p === azCurrentPage ? "active" : ""}" data-page="${p}">${p}</button>
+            `).join("")}
+          </div>
+          <button type="button" class="az-page-btn" id="az-next-btn" ${azCurrentPage === totalPages ? "disabled" : ""}>NEXT &rarr;</button>
+        </div>
+      `;
+
+      body.querySelectorAll(".az-row").forEach(row => {
+        row.addEventListener("click", () => {
+          const id = Number(row.dataset.id);
+          const item = ARCHIVE_DATA.find(x => x.id === id);
+          if (item) {
+            azModal.classList.remove("open");
+            openDossierModal(item);
+          }
+        });
+      });
+
+      const prevBtn = document.getElementById("az-prev-btn");
+      const nextBtn = document.getElementById("az-next-btn");
+      if (prevBtn) prevBtn.addEventListener("click", () => renderAZViewerPage(azCurrentPage - 1));
+      if (nextBtn) nextBtn.addEventListener("click", () => renderAZViewerPage(azCurrentPage + 1));
+
+      body.querySelectorAll("[data-page]").forEach(btn => {
+        btn.addEventListener("click", () => renderAZViewerPage(Number(btn.dataset.page)));
+      });
+    }
+
+    document.getElementById("sidebar-az-viewer-btn").addEventListener("click", () => {
+      closeSidebar();
+      renderAZViewerPage(1);
+      azModal.classList.add("open");
+      syncBodyScrollLock();
+    });
+    document.getElementById("close-az-btn").addEventListener("click", () => {
+      azModal.classList.remove("open");
+      syncBodyScrollLock();
+    });
+    azModal.addEventListener("click", (e) => {
+      if (e.target === azModal) {
+        azModal.classList.remove("open");
+        syncBodyScrollLock();
+      }
+    });
+
+    /* ============================================================
+       6. TOUCHSCREEN SWIPE GESTURES (TABS, SIDEBAR & A-Z PAGES)
+    ============================================================ */
+    const TAB_ORDER = ["seasons", "movies", "specials", "search"];
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartedInScrollable = false;
+
+    function isAnyOverlayBlocking() {
+      return (
+        !bootLoader.classList.contains("hidden-boot") ||
+        !doorOverlay.classList.contains("hidden-overlay") ||
+        dossierModal.classList.contains("open") ||
+        schemaModal.classList.contains("open") ||
+        dbModal.classList.contains("open")
+      );
+    }
+
+    document.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchStartedInScrollable = Boolean(
+        e.target.closest(".season-bar, .json-pre, input, select")
+      );
+    }, { passive: true });
+
+    document.addEventListener("touchend", (e) => {
+      if (e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+
+      // Require clear horizontal intent
+      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
+
+      // Swipe right to dismiss open Command Sidebar
+      if (commandSidebar.classList.contains("open")) {
+        if (dx > 65) closeSidebar();
+        return;
+      }
+
+      // Swipe left/right inside A-Z Viewer to flip pages
+      if (azModal.classList.contains("open")) {
+        if (dx < -60) renderAZViewerPage(azCurrentPage + 1);
+        else if (dx > 60) renderAZViewerPage(azCurrentPage - 1);
+        return;
+      }
+
+      if (isAnyOverlayBlocking() || touchStartedInScrollable) return;
+
+      // Swipe left from the right edge of screen to open Command Sidebar
+      if (touchStartX >= window.innerWidth - 28 && dx < -55) {
+        openSidebar();
+        return;
+      }
+
+      // Horizontal swipe across main workspace switches archive tabs
+      const currentIdx = TAB_ORDER.indexOf(state.activeTab);
+      if (currentIdx !== -1) {
+        if (dx < -70 && currentIdx < TAB_ORDER.length - 1) {
+          switchTab(TAB_ORDER[currentIdx + 1]);
+          showToast(`TAB // ${TAB_ORDER[currentIdx + 1].toUpperCase()}`);
+        } else if (dx > 70 && currentIdx > 0) {
+          switchTab(TAB_ORDER[currentIdx - 1]);
+          showToast(`TAB // ${TAB_ORDER[currentIdx - 1].toUpperCase()}`);
+        }
+      }
+    }, { passive: true });
+
+    window.addEventListener("resize", syncBodyScrollLock);
+
+    // Global ESC key support for sidebar and modals
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeSidebar();
+        dossierModal.classList.remove("open");
+        dbModal.classList.remove("open");
+        azModal.classList.remove("open");
+        schemaModal.classList.remove("open");
+        syncBodyScrollLock();
+      }
+    });
+
+    /* ============================================================
+       INITIALIZATION ON WINDOW LOAD
+    ============================================================ */
+    window.onload = function () {
+      setCurrentSystemDate();
+      initControls();
+      switchTab("seasons");
+      runBootConsole();
+    };
+  </script>
+</body>
+</html>
