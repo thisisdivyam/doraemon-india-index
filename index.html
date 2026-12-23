@@ -29,6 +29,8 @@
       --yellow-dim: rgba(255, 230, 0, 0.18);
       --orange: #ff6b00;
       --orange-dim: rgba(255, 107, 0, 0.2);
+      --cyan: #00e5ff;
+      --cyan-dim: rgba(0, 229, 255, 0.16);
 
       --text-main: #e6e9f5;
       --text-muted: #8b93b8;
@@ -439,6 +441,7 @@
     .glitch-tagline .hl-pink { color: var(--pink); }
     .glitch-tagline .hl-yellow { color: var(--yellow); }
     .glitch-tagline .hl-orange { color: var(--orange); }
+    .glitch-tagline .hl-cyan { color: var(--cyan); }
 
     .glitch-sub {
       font-family: var(--font-mono);
@@ -447,7 +450,7 @@
       color: var(--text-muted);
       border-top: 1px solid rgba(93, 96, 214, 0.4);
       padding-top: 12px;
-      width: min(100%, 520px);
+      width: min(100%, 560px);
     }
 
     .glitch-bar {
@@ -461,11 +464,75 @@
     .glitch-bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--purple), var(--pink), var(--yellow));
-      transition: width 4.4s linear;
+      background: linear-gradient(90deg, var(--purple), var(--cyan), var(--pink), var(--yellow));
+      transition: width 1.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #glitch-intro.active .glitch-bar-fill {
       width: 100%;
+    }
+
+    .glitch-continue-btn {
+      margin-top: 8px;
+      background: var(--pink);
+      color: #090b14;
+      border: 2px solid var(--pink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      padding: 12px 28px;
+      min-height: 48px;
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow: 4px 4px 0 var(--yellow);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .glitch-continue-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--yellow);
+    }
+    .glitch-continue-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--yellow);
+    }
+
+    /* 5-Second Auto-Connect Bar Below Anywhere Door */
+    .door-connecting-wrap {
+      width: min(100%, 340px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .door-connecting-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--yellow);
+      font-weight: 700;
+    }
+    .door-connecting-track {
+      width: 100%;
+      height: 12px;
+      background: #05060b;
+      border: 1px solid var(--pink);
+      padding: 2px;
+      overflow: hidden;
+    }
+    .door-connecting-fill {
+      height: 100%;
+      width: 0%;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--pink) 0px,
+        var(--pink) 10px,
+        #070810 10px,
+        #070810 13px
+      );
+      box-shadow: 0 0 10px rgba(255, 42, 133, 0.75);
+      transition: width 0.08s linear;
     }
 
     @keyframes glitchJitter {
@@ -592,7 +659,7 @@
       justify-content: center;
       gap: 16px;
       width: 100%;
-      max-width: 1120px;
+      max-width: 1180px;
       margin: auto 0;
       padding: 16px 0;
     }
@@ -735,35 +802,12 @@
       opacity: 0.95;
     }
 
-    .door-cta {
-      background: var(--pink);
-      color: #090b14;
-      border: 2px solid var(--pink);
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 0.16em;
-      padding: 10px 26px;
-      cursor: pointer;
-      text-transform: uppercase;
-      box-shadow: 4px 4px 0 var(--yellow);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    .door-cta:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--yellow);
-    }
-    .door-cta:active {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 var(--yellow);
-    }
-
     /* ============================================================
-       1B. LIVE ARCHIVE TELEMETRY BAR (PINNED AT BOTTOM)
+       1B. LIVE ARCHIVE TELEMETRY BAR (PINNED AT BOTTOM, 6 COLUMNS)
     ============================================================ */
     .telemetry-manifest {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1220px;
       margin-top: auto;
       background: rgba(9, 11, 20, 0.92);
       border: 1px solid var(--border-strong);
@@ -791,8 +835,8 @@
 
     @keyframes telemetrySweep {
       0% { transform: translateX(-220px); }
-      45% { transform: translateX(1280px); }
-      100% { transform: translateX(1280px); }
+      45% { transform: translateX(1320px); }
+      100% { transform: translateX(1320px); }
     }
 
     .telemetry-bar-header {
@@ -834,7 +878,7 @@
 
     .telemetry-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 12px;
       padding: 14px;
     }
@@ -897,7 +941,7 @@
 
     .telemetry-number {
       font-family: var(--font-display);
-      font-size: clamp(22px, 2.3vw, 30px);
+      font-size: clamp(20px, 2.1vw, 28px);
       font-weight: 700;
       letter-spacing: 0.04em;
       color: #ffffff;
@@ -1116,10 +1160,10 @@
       color: var(--yellow);
     }
 
-    /* Primary Navigation Tabs */
+    /* Primary Navigation Tabs (6 Columns: SEASONS | CLASSIC | MOVIES | SPECIALS | GADGETS | SEARCH) */
     .nav-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       border-top: 1px solid var(--border-strong);
       background: var(--bg-panel);
     }
@@ -1133,7 +1177,7 @@
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.12em;
-      padding: 14px 12px;
+      padding: 14px 10px;
       cursor: pointer;
       text-transform: uppercase;
       position: relative;
@@ -1159,6 +1203,12 @@
       color: #fff;
       box-shadow: inset 0 -3px 0 var(--purple);
     }
+    .nav-tab[data-tab="classic"].active,
+    .nav-tab[data-tab="classic"]:hover {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      box-shadow: inset 0 -3px 0 var(--cyan);
+    }
     .nav-tab[data-tab="movies"].active,
     .nav-tab[data-tab="movies"]:hover {
       background: var(--orange-dim);
@@ -1171,11 +1221,17 @@
       color: var(--pink);
       box-shadow: inset 0 -3px 0 var(--pink);
     }
-    .nav-tab[data-tab="search"].active,
-    .nav-tab[data-tab="search"]:hover {
+    .nav-tab[data-tab="gadgets"].active,
+    .nav-tab[data-tab="gadgets"]:hover {
       background: var(--yellow-dim);
       color: var(--yellow);
       box-shadow: inset 0 -3px 0 var(--yellow);
+    }
+    .nav-tab[data-tab="search"].active,
+    .nav-tab[data-tab="search"]:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      box-shadow: inset 0 -3px 0 #fff;
     }
 
     /* ============================================================
@@ -1190,7 +1246,7 @@
 
     .search-row {
       display: grid;
-      grid-template-columns: 1fr auto auto;
+      grid-template-columns: 1fr auto auto auto;
       gap: 12px;
     }
 
@@ -1391,6 +1447,117 @@
       font-weight: 600;
     }
 
+    /* Gadget Catalog Cards & Interactive 3D Photo Stage */
+    .gadget-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #06070d;
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      overflow: hidden;
+      color: var(--text-muted);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 230, 0, 0.06),
+        rgba(255, 230, 0, 0.06) 4px,
+        transparent 4px,
+        transparent 10px
+      );
+    }
+    .gadget-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 8px;
+      display: block;
+    }
+
+    .gadget-3d-stage {
+      perspective: 1100px;
+      width: 100%;
+      min-height: 240px;
+      background:
+        radial-gradient(circle at center, rgba(255, 230, 0, 0.12) 0%, rgba(6, 7, 13, 0.96) 72%);
+      border: 1px solid var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+    .gadget-3d-stage:active {
+      cursor: grabbing;
+    }
+    .gadget-3d-card {
+      width: min(100%, 340px);
+      aspect-ratio: 4 / 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      transition: transform 0.12s ease-out;
+      will-change: transform;
+      position: relative;
+      border: 1px dashed rgba(255, 230, 0, 0.45);
+      background: rgba(9, 11, 20, 0.65);
+      padding: 14px;
+    }
+    .gadget-3d-card img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 18px rgba(255, 230, 0, 0.35));
+      pointer-events: none;
+    }
+    .gadget-3d-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      font-size: 10px;
+      color: var(--yellow);
+      letter-spacing: 0.1em;
+      background: rgba(6, 7, 13, 0.85);
+      padding: 2px 6px;
+      pointer-events: none;
+    }
+    .gadget-3d-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .gadget-related-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .gadget-related-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .gadget-related-row:hover {
+      border-color: var(--yellow);
+      background: var(--bg-card-hover);
+    }
     .char-chips {
       display: flex;
       flex-wrap: wrap;
@@ -1634,7 +1801,7 @@
     /* Inspect Database & A-Z Viewer Styles */
     .db-stat-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
       gap: 10px;
     }
     .db-stat-card {
@@ -1941,10 +2108,6 @@
       .nav-tab {
         min-height: 48px;
       }
-      .door-cta {
-        min-height: 48px;
-        padding: 12px 28px;
-      }
       .az-row {
         min-height: 56px;
         padding: 12px 14px;
@@ -1999,6 +2162,12 @@
         top: 0;
         z-index: 5;
       }
+      .nav-tabs {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .nav-tab {
+        border-bottom: 1px solid var(--border-hairline);
+      }
     }
 
     /* Mobile & Small Tablet Breakpoint (<= 720px) */
@@ -2037,6 +2206,9 @@
       }
       .nav-tabs {
         grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-tab[data-tab="search"] {
+        grid-column: auto;
       }
       .nav-tab {
         border-bottom: 1px solid var(--border-hairline);
@@ -2082,9 +2254,6 @@
       }
       .telemetry-card {
         padding: 10px;
-      }
-      .telemetry-card:last-child {
-        grid-column: 1 / -1;
       }
       .door-hud-top {
         font-size: 10px;
@@ -2217,15 +2386,17 @@
       <p class="glitch-tagline">
         THE <span class="hl-pink">DORAEMON</span>
         <span class="hl-yellow">EPISODES</span>,
+        <span class="hl-cyan">CLASSIC</span>,
         <span class="hl-orange">MOVIES</span> &amp;
         <span class="hl-pink">SPECIALS</span> INDEXER
       </p>
       <div class="glitch-sub">
-        SEARCHABLE SEASONS // TAGGED DOSSIERS // COMPLETE COLLECTION
+        SEARCHABLE SEASONS // CLASSIC ARCHIVE // TAGGED DOSSIERS
       </div>
       <div class="glitch-bar" aria-hidden="true">
         <div class="glitch-bar-fill"></div>
       </div>
+      <button type="button" class="glitch-continue-btn" id="glitch-continue-btn">CLICK TO CONTINUE &gt;&gt;</button>
     </div>
   </div>
 
@@ -2250,7 +2421,7 @@
       </div>
 
       <div class="door-calibration">
-        <div class="door-frame" id="anywhere-door" title="Click or tap to open Anywhere Door">
+        <div class="door-frame" id="anywhere-door" title="Auto-opening after portal connection">
           <div class="door-portal">
             <div class="door-portal-grid"></div>
           </div>
@@ -2262,10 +2433,18 @@
         </div>
       </div>
 
-      <button type="button" class="door-cta" id="open-door-btn">OPEN DOOR</button>
+      <div class="door-connecting-wrap" aria-live="polite">
+        <div class="door-connecting-meta">
+          <span id="door-connect-status">CONNECTING...</span>
+          <span id="door-connect-pct">0%</span>
+        </div>
+        <div class="door-connecting-track">
+          <div class="door-connecting-fill" id="door-connecting-fill"></div>
+        </div>
+      </div>
     </div>
 
-    <!-- Live Archive Telemetry Bar (Pinned at Bottom, 5 Columns) -->
+    <!-- Live Archive Telemetry Bar (Pinned at Bottom, 6 Columns) -->
     <section class="telemetry-manifest" aria-label="Live Archive Telemetry">
       <div class="telemetry-bar-header">
         <span class="erase-reveal" style="--erase-color: var(--purple); --erase-delay: 0.22s;">
@@ -2284,7 +2463,7 @@
         <div class="telemetry-card" style="--col-accent: #5d60d6; --col-glow: rgba(93, 96, 214, 0.85);">
           <div class="telemetry-top-accent"></div>
           <div class="telemetry-heading">
-            <span class="erase-reveal" style="--erase-color: #5d60d6; --erase-delay: 0.32s;">
+            <span class="erase-reveal" style="--erase-color: #5d60d6; --erase-delay: 0.30s;">
               <span class="erase-text">EPISODES</span>
             </span>
           </div>
@@ -2292,11 +2471,23 @@
           <div class="telemetry-sub" id="stat-episodes-size">0 MB</div>
         </div>
 
-        <!-- 2. MOVIES -->
+        <!-- 2. CLASSIC -->
+        <div class="telemetry-card" style="--col-accent: #00e5ff; --col-glow: rgba(0, 229, 255, 0.85);">
+          <div class="telemetry-top-accent"></div>
+          <div class="telemetry-heading">
+            <span class="erase-reveal" style="--erase-color: #00e5ff; --erase-delay: 0.40s;">
+              <span class="erase-text">CLASSIC</span>
+            </span>
+          </div>
+          <div class="telemetry-number" id="stat-classic">0</div>
+          <div class="telemetry-sub" id="stat-classic-size">0 MB</div>
+        </div>
+
+        <!-- 3. MOVIES -->
         <div class="telemetry-card" style="--col-accent: #ff6b00; --col-glow: rgba(255, 107, 0, 0.85);">
           <div class="telemetry-top-accent"></div>
           <div class="telemetry-heading">
-            <span class="erase-reveal" style="--erase-color: #ff6b00; --erase-delay: 0.44s;">
+            <span class="erase-reveal" style="--erase-color: #ff6b00; --erase-delay: 0.50s;">
               <span class="erase-text">MOVIES</span>
             </span>
           </div>
@@ -2304,11 +2495,11 @@
           <div class="telemetry-sub" id="stat-movies-size">0 MB // FEATURE FILMS</div>
         </div>
 
-        <!-- 3. SPECIALS -->
+        <!-- 4. SPECIALS -->
         <div class="telemetry-card" style="--col-accent: #ff2a85; --col-glow: rgba(255, 42, 133, 0.85);">
           <div class="telemetry-top-accent"></div>
           <div class="telemetry-heading">
-            <span class="erase-reveal" style="--erase-color: #ff2a85; --erase-delay: 0.56s;">
+            <span class="erase-reveal" style="--erase-color: #ff2a85; --erase-delay: 0.60s;">
               <span class="erase-text">SPECIALS</span>
             </span>
           </div>
@@ -2316,11 +2507,11 @@
           <div class="telemetry-sub" id="stat-specials-size">0 MB</div>
         </div>
 
-        <!-- 4. TOTAL FILES -->
+        <!-- 5. TOTAL FILES -->
         <div class="telemetry-card" style="--col-accent: #ffe600; --col-glow: rgba(255, 230, 0, 0.85);">
           <div class="telemetry-top-accent"></div>
           <div class="telemetry-heading">
-            <span class="erase-reveal" style="--erase-color: #ffe600; --erase-delay: 0.68s;">
+            <span class="erase-reveal" style="--erase-color: #ffe600; --erase-delay: 0.70s;">
               <span class="erase-text">TOTAL FILES</span>
             </span>
           </div>
@@ -2328,7 +2519,7 @@
           <div class="telemetry-sub">VERIFIED ENTRIES</div>
         </div>
 
-        <!-- 5. TOTAL SIZE -->
+        <!-- 6. TOTAL SIZE -->
         <div class="telemetry-card" style="--col-accent: #ffe600; --col-bar: linear-gradient(90deg, #ff2a85, #ffe600); --col-glow: rgba(255, 42, 133, 0.85);">
           <div class="telemetry-top-accent"></div>
           <div class="telemetry-heading">
@@ -2378,16 +2569,22 @@
         </div>
       </div>
 
-      <!-- 4 Primary Navigation Tabs: SEASONS | MOVIES | SPECIALS | SEARCH -->
+      <!-- 6 Primary Navigation Tabs: SEASONS | CLASSIC | MOVIES | SPECIALS | GADGETS | SEARCH -->
       <nav class="nav-tabs" aria-label="Archive Sections">
         <button type="button" class="nav-tab active" data-tab="seasons">
           SEASONS <span class="tab-count" id="count-seasons">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="classic">
+          CLASSIC <span class="tab-count" id="count-classic">0</span>
         </button>
         <button type="button" class="nav-tab" data-tab="movies">
           MOVIES <span class="tab-count" id="count-movies">0</span>
         </button>
         <button type="button" class="nav-tab" data-tab="specials">
           SPECIALS <span class="tab-count" id="count-specials">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="gadgets">
+          GADGETS <span class="tab-count" id="count-gadgets">0</span>
         </button>
         <button type="button" class="nav-tab" data-tab="search">
           SEARCH <span class="tab-count" id="count-all">0</span>
@@ -2396,7 +2593,7 @@
     </header>
 
     <!-- ============================================================
-         3. INDEXER WORKSPACE (SEASONS / MOVIES / SPECIALS / SEARCH)
+         3. INDEXER WORKSPACE (SEASONS / CLASSIC / MOVIES / SPECIALS / GADGETS / SEARCH)
     ============================================================ -->
     <main id="indexer-section">
       <section class="controls-panel hatch-bg">
@@ -2410,6 +2607,9 @@
               autocomplete="off"
             />
           </div>
+          <select id="sort-gadget-select" class="sort-select" aria-label="Filter by Gadget">
+            <option value="ALL">SORT BY GADGET: ALL</option>
+          </select>
           <select id="sort-tag-select" class="sort-select" aria-label="Sort or Filter by Tag">
             <option value="ALL">SORT BY TAG: ALL TAGS</option>
           </select>
@@ -2514,33 +2714,30 @@
     </div>
   </div>
 
+  <!-- Interactive 3D Gadget Viewer Modal -->
+  <div class="modal-backdrop" id="gadget-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="gadget-modal-title">GADGET VIEWER</h3>
+        <button type="button" class="modal-close" id="close-gadget-btn">CLOSE [ESC]</button>
+      </div>
+      <div class="modal-body" id="gadget-modal-body"></div>
+    </div>
+  </div>
+
   <script>
     /* ============================================================
-       EMBEDDED JSON ARCHIVE DATASET (CLEAN SLATE — READY FOR REAL DATA)
-       Only entries with a `subparts` array render as SuPa 1 / SuPa 2.
-
-       ENTRY TEMPLATE:
-       {
-         id: 1,
-         code: "EP-001",          // or "MV-001" / "SP-001"
-         season: "S1",            // required for category: "episodes"
-         title: "Episode Title",
-         category: "episodes",    // "episodes" | "movies" | "specials"
-         duration: "11m",
-         fileSize: "235 MB",
-         featuredGadget: "Anywhere Door",
-         characters: ["Doraemon", "Nobita"],
-         tags: ["Adventure", "Comedy"],
-         plot: "Short description here.",
-         screenshots: [],         // optional image URLs for single-part entries
-         // Optional: add `subparts` ONLY for multi-part episodes/movies/specials
-         // subparts: [
-         //   { label: "SuPa 1", title: "Part 1 Title", plot: "...", screenshots: [] },
-         //   { label: "SuPa 2", title: "Part 2 Title", plot: "...", screenshots: [] }
-         // ]
-       }
+       EXTERNAL JSON DATA SYSTEM (AUTO-LOADED FROM ./data/*.json)
+       Upload your files to GitHub in:
+         data/episodes.json
+         data/classic.json
+         data/movies.json
+         data/specials.json
+         data/gadgets.json
+         screenshots/gadgets/<your-photo>.png
     ============================================================ */
-    const ARCHIVE_DATA = [];
+    let ARCHIVE_DATA = [];
+    let GADGETS_DATA = [];
 
     const ALL_TAGS = [
       "Horror", "Emotional", "Sci-Fi", "Adventure", "Comedy",
@@ -2548,15 +2745,117 @@
       "Sky", "Origin", "Fantasy"
     ];
 
-    /* ============================================================
-       LIVE ARCHIVE METRICS HELPER (SINGLE SOURCE OF TRUTH)
-    ============================================================ */
-    function parseSizeToMB(sizeStr) {
-      if (!sizeStr) return 0;
-      const match = String(sizeStr).match(/([\d.]+)\s*(GB|MB)/i);
+    async function fetchJsonSafe(path) {
+      try {
+        const url = new URL(path, document.baseURI);
+        url.searchParams.set("_", Date.now().toString());
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) {
+          console.warn(`[DORA-INDEX] ${path}: HTTP ${res.status}`);
+          return [];
+        }
+        const data = await res.json();
+        if (!Array.isArray(data)) {
+          console.warn(`[DORA-INDEX] ${path}: expected a JSON array`);
+          return [];
+        }
+        return data;
+      } catch (err) {
+        console.warn(`[DORA-INDEX] Could not load ${path}`, err);
+        return [];
+      }
+    }
+
+    async function loadExternalDatabase() {
+      const [ep, cl, mv, sp, gd] = await Promise.all([
+        fetchJsonSafe("data/episodes.json"),
+        fetchJsonSafe("data/classic.json"),
+        fetchJsonSafe("data/movies.json"),
+        fetchJsonSafe("data/specials.json"),
+        fetchJsonSafe("data/gadgets.json")
+      ]);
+
+      let nextId = 1;
+      const normalize = (arr, category) =>
+        arr.map(item => ({
+          ...item,
+          id: item.id || nextId++,
+          category: item.category || category,
+          tags: Array.isArray(item.tags) ? item.tags : [],
+          characters: Array.isArray(item.characters) ? item.characters : [],
+          screenshots: Array.isArray(item.screenshots) ? item.screenshots : []
+        }));
+
+      const merged = [
+        ...normalize(ep, "episodes"),
+        ...normalize(cl, "classic"),
+        ...normalize(mv, "movies"),
+        ...normalize(sp, "specials")
+      ];
+
+      // Empty JSON files are valid. Replace the in-memory dataset on every load.
+      ARCHIVE_DATA = merged;
+      GADGETS_DATA = gd.filter(g => g && typeof g === "object");
+
+      refreshArchiveUI();
+    }
+
+    function getAllGadgetRecords() {
+      const byName = new Map();
+
+      GADGETS_DATA.forEach((g, idx) => {
+        const name = (g.name || g.title || "").trim();
+        if (!name) return;
+        byName.set(name.toLowerCase(), {
+          name,
+          code: g.code || `GD-${String(idx + 1).padStart(3, "0")}`,
+          image: g.image || "",
+          classType: g.classType || "22C GADGET",
+          description: g.description || g.plot || "Custom gadget entry loaded from data/gadgets.json.",
+          tags: Array.isArray(g.tags) ? g.tags : []
+        });
+      });
+
+      ARCHIVE_DATA.forEach(item => {
+        const name = (item.featuredGadget || "").trim();
+        if (!name) return;
+        const key = name.toLowerCase();
+        if (!byName.has(key)) {
+          byName.set(key, {
+            name,
+            code: `GD-${String(byName.size + 1).padStart(3, "0")}`,
+            image: "",
+            classType: "AUTO-INDEXED",
+            description: "Upload a photo in screenshots/gadgets/ and add this gadget in data/gadgets.json to customize.",
+            tags: []
+          });
+        }
+      });
+
+      return Array.from(byName.values()).sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    // Convert the fileSize values used by the JSON schema into megabytes.
+    // Accepts values such as "450 MB", "1.2 GB", "900 KB", or a number (MB).
+    // Missing or unrecognised values safely contribute 0 MB instead of breaking the archive.
+    function parseSizeToMB(value) {
+      if (typeof value === "number" && Number.isFinite(value)) return Math.max(0, value);
+      if (typeof value !== "string" || !value.trim()) return 0;
+
+      const match = value.trim().replace(/,/g, "").match(/^([0-9]*\.?[0-9]+)\s*(B|KB|KIB|MB|MIB|GB|GIB|TB|TIB)?$/i);
       if (!match) return 0;
-      const num = parseFloat(match[1]);
-      return match[2].toUpperCase() === "GB" ? num * 1024 : num;
+
+      const amount = Number(match[1]);
+      const unit = (match[2] || "MB").toUpperCase();
+      if (!Number.isFinite(amount) || amount < 0) return 0;
+
+      switch (unit) {
+        case "B": return amount / (1024 * 1024);
+        case "KB": case "KIB": return amount / 1024;
+        case "GB": case "GIB": return amount * 1024;
+        case "TB": case "TIB": return amount * 1024 * 1024;
+        case "MB": case "MIB": default: return amount;
+      }
     }
 
     function formatMB(mb) {
@@ -2565,20 +2864,24 @@
 
     function getArchiveStats() {
       const episodes = ARCHIVE_DATA.filter(i => i.category === "episodes");
+      const classic = ARCHIVE_DATA.filter(i => i.category === "classic");
       const movies = ARCHIVE_DATA.filter(i => i.category === "movies");
       const specials = ARCHIVE_DATA.filter(i => i.category === "specials");
       const epMB = episodes.reduce((sum, i) => sum + parseSizeToMB(i.fileSize), 0);
+      const clMB = classic.reduce((sum, i) => sum + parseSizeToMB(i.fileSize), 0);
       const movMB = movies.reduce((sum, i) => sum + parseSizeToMB(i.fileSize), 0);
       const spMB = specials.reduce((sum, i) => sum + parseSizeToMB(i.fileSize), 0);
-      const totalMB = epMB + movMB + spMB;
+      const totalMB = epMB + clMB + movMB + spMB;
       const seasonKeys = [...new Set(episodes.map(i => i.season).filter(Boolean))].sort((a, b) =>
         a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" })
       );
       return {
         episodes,
+        classic,
         movies,
         specials,
         epMB,
+        clMB,
         movMB,
         spMB,
         totalMB,
@@ -2591,10 +2894,11 @@
        APPLICATION STATE
     ============================================================ */
     const state = {
-      activeTab: "seasons", // seasons | movies | specials | search
+      activeTab: "seasons", // seasons | classic | movies | specials | gadgets | search
       activeSeason: "ALL",  // ALL | S1 | S2 | ...
       searchQuery: "",
-      selectedTag: "ALL"
+      selectedTag: "ALL",
+      selectedGadget: "ALL"
     };
 
     /* ============================================================
@@ -2678,6 +2982,7 @@
       const middlePool = [
         { tag: "FS  ", cls: "boot-tag-sys",  text: `Mounting archive partition /mnt/dora-vault... ${randInt(11, 48)}ms` },
         { tag: "IDX ", cls: "boot-tag-idx",  text: `Scanning EPISODES index table (${stats.episodes.length} nodes)... <span class="boot-ok">VERIFIED</span>` },
+        { tag: "IDX ", cls: "boot-tag-idx",  text: `Scanning CLASSIC DORAEMON archive (${stats.classic.length} entries)... <span class="boot-ok">VERIFIED</span>` },
         { tag: "IDX ", cls: "boot-tag-idx",  text: `Scanning MOVIES catalog (${stats.movies.length} entries)... <span class="boot-ok">VERIFIED</span>` },
         { tag: "IDX ", cls: "boot-tag-idx",  text: `Scanning SPECIALS manifest (${stats.specials.length} entries)... <span class="boot-ok">VERIFIED</span>` },
         { tag: "HASH", cls: "boot-tag-mem",  text: `CRC32 integrity check 0x${randHex(6)} ... <span class="boot-ok">PASS</span>` },
@@ -2736,17 +3041,16 @@
     document.getElementById("skip-boot-btn").addEventListener("click", finishBootSequence);
 
     /* ============================================================
-       0B. GLITCH TAGLINE INTRO LOGIC (BETWEEN BOOT & DOOR)
+       0B. GLITCH TAGLINE INTRO LOGIC (MANUAL CLICK TO CONTINUE)
     ============================================================ */
     const glitchIntro = document.getElementById("glitch-intro");
-    let glitchTimer = null;
     let glitchHideTimer = null;
     let glitchFinished = false;
 
     function finishGlitchIntro() {
       if (glitchFinished) return;
       glitchFinished = true;
-      clearTimeout(glitchTimer);
+      clearTimeout(glitchHideTimer);
       clearTimeout(doorHideTimer);
       doorFrame.classList.remove("opening");
       doorOverlay.classList.remove("is-gone");
@@ -2761,27 +3065,16 @@
 
     function playGlitchIntro() {
       glitchFinished = false;
-      clearTimeout(glitchTimer);
       clearTimeout(glitchHideTimer);
       glitchIntro.classList.remove("is-gone");
       glitchIntro.style.transition = "none";
       glitchIntro.classList.add("active");
       void glitchIntro.offsetWidth;
       glitchIntro.style.transition = "";
-      glitchTimer = setTimeout(finishGlitchIntro, 4500);
-    }
-
-    function playGlitchIntro() {
-      glitchFinished = false;
-      clearTimeout(glitchTimer);
-      clearTimeout(glitchHideTimer);
-      glitchIntro.classList.remove("is-gone");
-      void glitchIntro.offsetWidth;
-      glitchIntro.classList.add("active");
-      glitchTimer = setTimeout(finishGlitchIntro, 2600);
     }
 
     document.getElementById("skip-glitch-btn").addEventListener("click", finishGlitchIntro);
+    document.getElementById("glitch-continue-btn").addEventListener("click", finishGlitchIntro);
     glitchIntro.addEventListener("click", (e) => {
       if (e.target.closest("button")) return;
       finishGlitchIntro();
@@ -2797,20 +3090,23 @@
     function getTelemetryTargets() {
       const stats = getArchiveStats();
       return [
-        { id: "stat-episodes", target: stats.episodes.length, decimals: 0, suffix: "", delay: 320, duration: 1100 },
-        { id: "stat-movies", target: stats.movies.length, decimals: 0, suffix: "", delay: 440, duration: 950 },
-        { id: "stat-specials", target: stats.specials.length, decimals: 0, suffix: "", delay: 560, duration: 950 },
-        { id: "stat-total-files", target: ARCHIVE_DATA.length, decimals: 0, suffix: "", delay: 680, duration: 1200 },
-        { id: "stat-total-size", target: stats.totalGB, decimals: 1, suffix: " GB", delay: 800, duration: 1300 }
+        { id: "stat-episodes", target: stats.episodes.length, decimals: 0, suffix: "", delay: 300, duration: 1050 },
+        { id: "stat-classic", target: stats.classic.length, decimals: 0, suffix: "", delay: 400, duration: 1000 },
+        { id: "stat-movies", target: stats.movies.length, decimals: 0, suffix: "", delay: 500, duration: 950 },
+        { id: "stat-specials", target: stats.specials.length, decimals: 0, suffix: "", delay: 600, duration: 950 },
+        { id: "stat-total-files", target: ARCHIVE_DATA.length, decimals: 0, suffix: "", delay: 700, duration: 1150 },
+        { id: "stat-total-size", target: stats.totalGB, decimals: 1, suffix: " GB", delay: 800, duration: 1250 }
       ];
     }
 
     function syncTelemetrySublabels() {
       const stats = getArchiveStats();
       const epSub = document.getElementById("stat-episodes-size");
+      const clSub = document.getElementById("stat-classic-size");
       const movSub = document.getElementById("stat-movies-size");
       const spSub = document.getElementById("stat-specials-size");
       if (epSub) epSub.textContent = formatMB(stats.epMB);
+      if (clSub) clSub.textContent = formatMB(stats.clMB);
       if (movSub) movSub.textContent = `${formatMB(stats.movMB)} // FEATURE FILMS`;
       if (spSub) spSub.textContent = formatMB(stats.spMB);
     }
@@ -2818,12 +3114,55 @@
     let activeCounterRafs = [];
     let activeCounterTimers = [];
     let doorHideTimer = null;
+    let doorConnectInterval = null;
+    let doorAutoOpenTimer = null;
 
     function clearTelemetryAnimations() {
       activeCounterRafs.forEach(id => cancelAnimationFrame(id));
       activeCounterTimers.forEach(id => clearTimeout(id));
       activeCounterRafs = [];
       activeCounterTimers = [];
+    }
+
+    function clearDoorAutoConnect() {
+      clearInterval(doorConnectInterval);
+      clearTimeout(doorAutoOpenTimer);
+      doorConnectInterval = null;
+      doorAutoOpenTimer = null;
+    }
+
+    function startDoorAutoConnect() {
+      clearDoorAutoConnect();
+      const statusEl = document.getElementById("door-connect-status");
+      const pctEl = document.getElementById("door-connect-pct");
+      const fillEl = document.getElementById("door-connecting-fill");
+      const duration = 5000;
+      const start = performance.now();
+
+      if (statusEl) statusEl.textContent = "CONNECTING...";
+      if (pctEl) pctEl.textContent = "0%";
+      if (fillEl) fillEl.style.width = "0%";
+
+      doorConnectInterval = setInterval(() => {
+        const elapsed = performance.now() - start;
+        const pct = Math.min(100, Math.round((elapsed / duration) * 100));
+        if (pctEl) pctEl.textContent = `${pct}%`;
+        if (fillEl) fillEl.style.width = `${pct}%`;
+        if (statusEl) {
+          if (pct < 35) statusEl.textContent = "CONNECTING...";
+          else if (pct < 75) statusEl.textContent = "SYNCING PORTAL...";
+          else if (pct < 100) statusEl.textContent = "LOCKING COORDINATES...";
+          else statusEl.textContent = "CONNECTED // OPENING";
+        }
+        if (elapsed >= duration) {
+          clearInterval(doorConnectInterval);
+          doorConnectInterval = null;
+        }
+      }, 60);
+
+      doorAutoOpenTimer = setTimeout(() => {
+        triggerDoorOpen();
+      }, duration);
     }
 
     function animateTelemetryNumber(cfg) {
@@ -2861,16 +3200,25 @@
     }
 
     function playDoorIntroAnimations() {
+      // Start the portal connection FIRST. Telemetry is decorative and must
+      // never be able to prevent the door from opening.
       clearTelemetryAnimations();
-      syncTelemetrySublabels();
-      doorOverlay.classList.remove("play-erase");
-      void doorOverlay.offsetWidth;
-      doorOverlay.classList.add("play-erase");
-      getTelemetryTargets().forEach(animateTelemetryNumber);
+      startDoorAutoConnect();
+
+      try {
+        syncTelemetrySublabels();
+        doorOverlay.classList.remove("play-erase");
+        void doorOverlay.offsetWidth;
+        doorOverlay.classList.add("play-erase");
+        getTelemetryTargets().forEach(animateTelemetryNumber);
+      } catch (err) {
+        console.error("[DORA-INDEX] Portal telemetry animation failed; portal connection will continue.", err);
+      }
     }
 
     function hideDoorOverlay(immediate = false) {
       clearTimeout(doorHideTimer);
+      clearDoorAutoConnect();
       doorOverlay.classList.add("hidden-overlay");
       if (immediate) {
         doorOverlay.classList.add("is-gone");
@@ -2883,6 +3231,14 @@
 
     function triggerDoorOpen() {
       if (doorFrame.classList.contains("opening")) return;
+      clearDoorAutoConnect();
+      const statusEl = document.getElementById("door-connect-status");
+      const pctEl = document.getElementById("door-connect-pct");
+      const fillEl = document.getElementById("door-connecting-fill");
+      if (statusEl) statusEl.textContent = "CONNECTED // OPENING";
+      if (pctEl) pctEl.textContent = "100%";
+      if (fillEl) fillEl.style.width = "100%";
+
       doorFrame.classList.add("opening");
       setTimeout(() => portalFlash.classList.add("active"), 450);
       setTimeout(() => {
@@ -2894,6 +3250,7 @@
 
     function replayDoorIntro() {
       clearTimeout(doorHideTimer);
+      clearDoorAutoConnect();
       doorFrame.classList.remove("opening");
       doorOverlay.classList.remove("is-gone");
       void doorOverlay.offsetWidth;
@@ -2902,11 +3259,13 @@
     }
 
     document.getElementById("anywhere-door").addEventListener("click", triggerDoorOpen);
-    document.getElementById("open-door-btn").addEventListener("click", triggerDoorOpen);
     document.getElementById("skip-door-btn").addEventListener("click", () => {
       hideDoorOverlay(true);
     });
-    document.getElementById("replay-door-btn").addEventListener("click", replayDoorIntro);
+    const replayDoorBtn = document.getElementById("replay-door-btn");
+    if (replayDoorBtn) {
+      replayDoorBtn.addEventListener("click", replayDoorIntro);
+    }
 
     /* ============================================================
        2. NAVIGATION & TAB SWITCHING
@@ -2956,10 +3315,44 @@
     }
 
     /* ============================================================
-       3. CONTROLS, COUNTERS & SEARCH / TAG SORT RENDERING
+       3. CONTROLS, COUNTERS & SEARCH / TAG / GADGET RENDERING
     ============================================================ */
+    function populateGadgetDropdown() {
+      const sel = document.getElementById("sort-gadget-select");
+      if (!sel) return;
+      const current = state.selectedGadget;
+      sel.innerHTML = `<option value="ALL">SORT BY GADGET: ALL</option>`;
+      getAllGadgetRecords().forEach(g => {
+        const opt = document.createElement("option");
+        opt.value = g.name;
+        opt.textContent = `GADGET: ${g.name.toUpperCase()}`;
+        sel.appendChild(opt);
+      });
+      sel.value = [...sel.options].some(o => o.value === current) ? current : "ALL";
+      state.selectedGadget = sel.value;
+    }
+
+    function refreshArchiveUI() {
+      const stats = getArchiveStats();
+      const gadgets = getAllGadgetRecords();
+
+      document.getElementById("total-count").textContent = String(ARCHIVE_DATA.length).padStart(2, "0");
+      document.getElementById("count-seasons").textContent = stats.episodes.length;
+      document.getElementById("count-classic").textContent = stats.classic.length;
+      document.getElementById("count-movies").textContent = stats.movies.length;
+      document.getElementById("count-specials").textContent = stats.specials.length;
+      document.getElementById("count-gadgets").textContent = gadgets.length;
+      document.getElementById("count-all").textContent = ARCHIVE_DATA.length;
+
+      populateGadgetDropdown();
+      buildSeasonPills();
+      syncTelemetrySublabels();
+      renderArchiveGrid();
+    }
+
     function initControls() {
       const sortSelect = document.getElementById("sort-tag-select");
+      sortSelect.innerHTML = `<option value="ALL">SORT BY TAG: ALL TAGS</option>`;
       ALL_TAGS.forEach(tg => {
         const opt = document.createElement("option");
         opt.value = tg;
@@ -2967,20 +3360,16 @@
         sortSelect.appendChild(opt);
       });
 
-      const stats = getArchiveStats();
-
-      document.getElementById("total-count").textContent = String(ARCHIVE_DATA.length).padStart(2, "0");
-      document.getElementById("count-seasons").textContent = stats.episodes.length;
-      document.getElementById("count-movies").textContent = stats.movies.length;
-      document.getElementById("count-specials").textContent = stats.specials.length;
-      document.getElementById("count-all").textContent = ARCHIVE_DATA.length;
-
-      buildSeasonPills();
-      syncTelemetrySublabels();
+      refreshArchiveUI();
     }
 
     document.getElementById("search-input").addEventListener("input", (e) => {
       state.searchQuery = e.target.value.trim().toLowerCase();
+      renderArchiveGrid();
+    });
+
+    document.getElementById("sort-gadget-select").addEventListener("change", (e) => {
+      state.selectedGadget = e.target.value;
       renderArchiveGrid();
     });
 
@@ -2992,9 +3381,11 @@
     document.getElementById("reset-filters-btn").addEventListener("click", () => {
       state.searchQuery = "";
       state.selectedTag = "ALL";
+      state.selectedGadget = "ALL";
       state.activeSeason = "ALL";
       document.getElementById("search-input").value = "";
       document.getElementById("sort-tag-select").value = "ALL";
+      document.getElementById("sort-gadget-select").value = "ALL";
       document.querySelectorAll(".season-pill").forEach(p => {
         p.classList.toggle("active", p.dataset.season === "ALL");
       });
@@ -3003,13 +3394,15 @@
     });
 
     function getCategoryAccent(cat) {
+      if (cat === "classic") return "var(--cyan)";
       if (cat === "specials") return "var(--pink)";
       if (cat === "movies") return "var(--orange)";
       return "var(--purple)";
     }
 
     function getFooterLabel(item) {
-      if (item.category === "episodes") return item.season.toUpperCase();
+      if (item.category === "episodes") return (item.season || "EPISODE").toUpperCase();
+      if (item.category === "classic") return "CLASSIC";
       if (item.category === "movies") return "MOVIE";
       return "SPECIAL";
     }
@@ -3024,10 +3417,78 @@
       const grid = document.getElementById("archive-grid");
       grid.innerHTML = "";
 
+      // Dedicated GADGETS tab
+      if (state.activeTab === "gadgets") {
+        let gadgets = getAllGadgetRecords();
+        if (state.selectedGadget !== "ALL") {
+          gadgets = gadgets.filter(g => g.name.toLowerCase() === state.selectedGadget.toLowerCase());
+        }
+        if (state.selectedTag !== "ALL") {
+          gadgets = gadgets.filter(g => (g.tags || []).includes(state.selectedTag));
+        }
+        if (state.searchQuery) {
+          gadgets = gadgets.filter(g =>
+            [g.name, g.code, g.classType, g.description, (g.tags || []).join(" ")]
+              .join(" ").toLowerCase().includes(state.searchQuery)
+          );
+        }
+
+        document.getElementById("filtered-count").textContent = String(gadgets.length).padStart(2, "0");
+
+        if (gadgets.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <div style="font-size:16px; color:var(--yellow); font-weight:700; margin-bottom:6px;">
+                [ NO GADGETS INDEXED YET ]
+              </div>
+              <div style="font-size:12px;">
+                ADD ENTRIES IN data/gadgets.json WITH YOUR PHOTOS IN screenshots/gadgets/.
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        gadgets.forEach(g => {
+          const relatedCount = ARCHIVE_DATA.filter(
+            i => (i.featuredGadget || "").toLowerCase() === g.name.toLowerCase()
+          ).length;
+
+          const card = document.createElement("article");
+          card.className = "archive-card";
+          card.style.setProperty("--card-accent", "var(--yellow)");
+          card.innerHTML = `
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="code-badge">${g.code}</span>
+                <span class="era-badge">${relatedCount} LINKED</span>
+              </div>
+              <div class="gadget-thumb">
+                ${g.image
+                  ? `<img src="${g.image}" alt="${g.name}" onerror="this.parentElement.innerHTML='<span>[ UPLOAD PHOTO ]</span><span>${g.image}</span>';" />`
+                  : `<span>[ NO PHOTO YET ]</span><span>screenshots/gadgets/</span>`}
+              </div>
+              <h3 class="card-title">${g.name}</h3>
+              <p class="card-plot">${g.description}</p>
+            </div>
+            <div class="card-footer">
+              <span style="color:var(--text-muted);">${g.classType.toUpperCase()}</span>
+              <span class="inspect-link">OPEN 3D VIEW &rarr;</span>
+            </div>
+          `;
+          card.addEventListener("click", () => openGadgetModal(g));
+          grid.appendChild(card);
+        });
+        return;
+      }
+
       const filtered = ARCHIVE_DATA.filter(item => {
         if (state.activeTab === "seasons") {
           if (item.category !== "episodes") return false;
           if (state.activeSeason !== "ALL" && item.season !== state.activeSeason) return false;
+        } else if (state.activeTab === "classic") {
+          if (item.category !== "classic") return false;
         } else if (state.activeTab === "movies") {
           if (item.category !== "movies") return false;
         } else if (state.activeTab === "specials") {
@@ -3035,7 +3496,11 @@
         }
         // On "search" tab, include all categories
 
-        if (state.selectedTag !== "ALL" && !item.tags.includes(state.selectedTag)) {
+        if (state.selectedGadget !== "ALL" && (item.featuredGadget || "").toLowerCase() !== state.selectedGadget.toLowerCase()) {
+          return false;
+        }
+
+        if (state.selectedTag !== "ALL" && !(item.tags || []).includes(state.selectedTag)) {
           return false;
         }
 
@@ -3045,8 +3510,8 @@
             item.title,
             item.featuredGadget,
             item.plot,
-            item.tags.join(" "),
-            item.characters.join(" "),
+            (item.tags || []).join(" "),
+            (item.characters || []).join(" "),
             item.season || "",
             item.category
           ].join(" ").toLowerCase();
@@ -3065,7 +3530,7 @@
               ${isDatabaseEmpty ? "[ ARCHIVE READY // 0 ENTRIES INDEXED ]" : "[ NO MATCHING RECORDS ]"}
             </div>
             <div style="font-size:12px;">
-              ${isDatabaseEmpty ? "ADD REAL EPISODES, MOVIES, OR SPECIALS INTO ARCHIVE_DATA TO POPULATE." : "TRY CLEARING SEARCH / TAG FILTERS OR SWITCHING TABS."}
+              ${isDatabaseEmpty ? "CONNECT CSV/JSON DATA FILES OR ADD REAL ENTRIES TO POPULATE." : "TRY CLEARING SEARCH / TAG FILTERS OR SWITCHING TABS."}
             </div>
           </div>
         `;
@@ -3086,9 +3551,9 @@
             </div>
             <h3 class="card-title">${item.title}</h3>
             <p class="card-plot">${item.plot}</p>
-            <div class="gadget-pill">&#9670; ${item.featuredGadget.toUpperCase()}</div>
+            ${item.featuredGadget ? `<div class="gadget-pill">&#9670; ${item.featuredGadget.toUpperCase()}</div>` : ""}
             <div class="char-chips">
-              ${item.tags.map(t => `<span class="${getTagChipClass(t)}">#${t.toUpperCase()}</span>`).join("")}
+              ${(item.tags || []).map(t => `<span class="${getTagChipClass(t)}">#${t.toUpperCase()}</span>`).join("")}
             </div>
           </div>
           <div class="card-footer">
@@ -3105,11 +3570,23 @@
        4. TECHNICAL DOSSIER MODAL & JSON SCHEMA MODAL
     ============================================================ */
     const dossierModal = document.getElementById("dossier-modal");
+    // Dossier close controls: explicit button, backdrop click, and Escape key.
+    document.getElementById("close-dossier-btn").addEventListener("click", () => {
+      dossierModal.classList.remove("open");
+      syncBodyScrollLock();
+    });
+    dossierModal.addEventListener("click", (e) => {
+      if (e.target === dossierModal) {
+        dossierModal.classList.remove("open");
+        syncBodyScrollLock();
+      }
+    });
     const schemaModal = document.getElementById("schema-modal");
     const commandSidebar = document.getElementById("command-sidebar");
     const sidebarBackdrop = document.getElementById("sidebar-backdrop");
     const dbModal = document.getElementById("db-modal");
     const azModal = document.getElementById("az-modal");
+    const gadgetModal = document.getElementById("gadget-modal");
 
     function syncBodyScrollLock() {
       const anyModalOpen =
@@ -3117,6 +3594,7 @@
         schemaModal.classList.contains("open") ||
         dbModal.classList.contains("open") ||
         azModal.classList.contains("open") ||
+        gadgetModal.classList.contains("open") ||
         (commandSidebar.classList.contains("open") && window.innerWidth <= 1024);
       document.body.classList.toggle("scroll-locked", anyModalOpen);
     }
@@ -3173,9 +3651,9 @@
         </div>
         ${contentSection}
         <table class="spec-table">
-          <tr><td>FEATURED GADGET</td><td style="color:var(--yellow); font-weight:700;">${item.featuredGadget}</td></tr>
+          <tr><td>FEATURED GADGET</td><td style="color:var(--yellow); font-weight:700;">${item.featuredGadget || "—"}</td></tr>
           <tr><td>FILE SIZE</td><td style="color:var(--pink); font-weight:700;">${item.fileSize}</td></tr>
-          <tr><td>TAGS</td><td>${item.tags.map(t => "#" + t.toUpperCase()).join("  ")}</td></tr>
+          <tr><td>TAGS</td><td>${(item.tags || []).map(t => "#" + t.toUpperCase()).join("  ") || "—"}</td></tr>
         </table>
       `;
 
@@ -3183,13 +3661,125 @@
       syncBodyScrollLock();
     }
 
-    document.getElementById("close-dossier-btn").addEventListener("click", () => {
-      dossierModal.classList.remove("open");
+    function openGadgetModal(gadget) {
+      document.getElementById("gadget-modal-title").textContent = `3D VIEWER // ${gadget.code} — ${gadget.name.toUpperCase()}`;
+      const related = ARCHIVE_DATA.filter(
+        i => (i.featuredGadget || "").toLowerCase() === gadget.name.toLowerCase()
+      );
+
+      const body = document.getElementById("gadget-modal-body");
+      body.innerHTML = `
+        <div class="gadget-3d-stage" id="gadget-3d-stage">
+          <div class="gadget-3d-card" id="gadget-3d-card">
+            ${gadget.image
+              ? `<img src="${gadget.image}" alt="${gadget.name}" onerror="this.parentElement.innerHTML='<span style=&quot;font-size:11px;color:var(--pink);&quot;>[ PHOTO NOT FOUND: ${gadget.image} ]</span>';" />`
+              : `<div style="text-align:center;color:var(--text-muted);font-size:11px;letter-spacing:0.1em;">[ UPLOAD GADGET PHOTO ]<br/><br/><span style="color:var(--yellow);">screenshots/gadgets/</span></div>`}
+          </div>
+          <span class="gadget-3d-hint">DRAG / TOUCH TO ROTATE 3D</span>
+        </div>
+
+        <div class="gadget-3d-controls">
+          <span style="font-size:11px;color:var(--text-muted);" id="gadget-rot-readout">TILT: 0° / 0° // ZOOM: 1.0x</span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-hud" id="gadget-zoom-in-btn">+</button>
+            <button type="button" class="btn-hud" id="gadget-zoom-out-btn">-</button>
+            <button type="button" class="btn-hud pink-outline" id="gadget-reset-view-btn">RESET</button>
+          </div>
+        </div>
+
+        <p style="margin:0; font-size:13px; line-height:1.6; color:var(--text-main); border-left:3px solid var(--yellow); padding-left:12px;">
+          ${gadget.description}
+        </p>
+
+        <table class="spec-table">
+          <tr><td>GADGET CODE</td><td style="color:var(--yellow);font-weight:700;">${gadget.code}</td></tr>
+          <tr><td>CLASS</td><td>${gadget.classType}</td></tr>
+          <tr><td>IMAGE PATH</td><td>${gadget.image || "NOT SET (data/gadgets.json)"}</td></tr>
+        </table>
+
+        <div>
+          <div style="font-size:11px;color:var(--yellow);font-weight:700;letter-spacing:0.12em;margin-bottom:8px;">
+            FEATURED IN (${related.length})
+          </div>
+          ${related.length === 0
+            ? `<div style="font-size:12px;color:var(--text-muted);padding:12px;border:1px dashed var(--border-hairline);">No episodes, movies, or specials linked to "${gadget.name}" yet.</div>`
+            : `<div class="gadget-related-list">
+                ${related.map(r => `
+                  <div class="gadget-related-row" data-rel-id="${r.id}">
+                    <span class="code-badge" style="--card-accent:${getCategoryAccent(r.category)}">${r.code}</span>
+                    <span style="font-family:var(--font-display);font-size:14px;font-weight:700;color:#fff;">${r.title}</span>
+                    <span style="font-size:10px;color:var(--text-muted);">${getFooterLabel(r)}</span>
+                  </div>
+                `).join("")}
+              </div>`}
+        </div>
+      `;
+
+      // Interactive 3D mouse + touch tilt & zoom
+      const stage = document.getElementById("gadget-3d-stage");
+      const card3d = document.getElementById("gadget-3d-card");
+      const readout = document.getElementById("gadget-rot-readout");
+      let rx = 0, ry = 0, zoom = 1, dragging = false, lx = 0, ly = 0;
+
+      const applyTransform = () => {
+        card3d.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) scale(${zoom})`;
+        readout.textContent = `TILT: ${Math.round(rx)}° / ${Math.round(ry)}° // ZOOM: ${zoom.toFixed(1)}x`;
+      };
+
+      const startDrag = (x, y) => { dragging = true; lx = x; ly = y; };
+      const moveDrag = (x, y) => {
+        if (!dragging) return;
+        ry = Math.max(-45, Math.min(45, ry + (x - lx) * 0.35));
+        rx = Math.max(-35, Math.min(35, rx - (y - ly) * 0.35));
+        lx = x; ly = y;
+        applyTransform();
+      };
+      const endDrag = () => { dragging = false; };
+
+      stage.addEventListener("mousedown", e => startDrag(e.clientX, e.clientY));
+      stage.addEventListener("mousemove", e => moveDrag(e.clientX, e.clientY));
+      stage.addEventListener("mouseup", endDrag);
+      stage.addEventListener("mouseleave", endDrag);
+
+      stage.addEventListener("touchstart", e => {
+        if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      stage.addEventListener("touchmove", e => {
+        if (e.touches.length === 1) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      stage.addEventListener("touchend", endDrag);
+
+      document.getElementById("gadget-zoom-in-btn").addEventListener("click", () => {
+        zoom = Math.min(2, zoom + 0.2); applyTransform();
+      });
+      document.getElementById("gadget-zoom-out-btn").addEventListener("click", () => {
+        zoom = Math.max(0.6, zoom - 0.2); applyTransform();
+      });
+      document.getElementById("gadget-reset-view-btn").addEventListener("click", () => {
+        rx = 0; ry = 0; zoom = 1; applyTransform();
+      });
+
+      body.querySelectorAll(".gadget-related-row").forEach(row => {
+        row.addEventListener("click", () => {
+          const item = ARCHIVE_DATA.find(x => x.id === Number(row.dataset.relId));
+          if (item) {
+            gadgetModal.classList.remove("open");
+            openDossierModal(item);
+          }
+        });
+      });
+
+      gadgetModal.classList.add("open");
+      syncBodyScrollLock();
+    }
+
+    document.getElementById("close-gadget-btn").addEventListener("click", () => {
+      gadgetModal.classList.remove("open");
       syncBodyScrollLock();
     });
-    dossierModal.addEventListener("click", (e) => {
-      if (e.target === dossierModal) {
-        dossierModal.classList.remove("open");
+    gadgetModal.addEventListener("click", (e) => {
+      if (e.target === gadgetModal) {
+        gadgetModal.classList.remove("open");
         syncBodyScrollLock();
       }
     });
@@ -3269,7 +3859,7 @@
 
     // Sidebar Action 2: Inspect Database (Live Synced Details)
     function openInspectDatabaseModal() {
-      const { episodes, movies, specials, seasonKeys, totalMB, epMB, movMB, spMB } = getArchiveStats();
+      const { episodes, classic, movies, specials, seasonKeys, totalMB, epMB, clMB, movMB, spMB } = getArchiveStats();
       const subpartCount = ARCHIVE_DATA.filter(i => Array.isArray(i.subparts) && i.subparts.length > 0).length;
 
       const body = document.getElementById("db-modal-body");
@@ -3286,6 +3876,11 @@
             <span class="db-stat-label">EPISODES</span>
             <span class="db-stat-val">${episodes.length}</span>
             <span class="db-stat-label">${formatMB(epMB)}</span>
+          </div>
+          <div class="db-stat-card" style="--db-accent: var(--cyan);">
+            <span class="db-stat-label">CLASSIC</span>
+            <span class="db-stat-val">${classic.length}</span>
+            <span class="db-stat-label">${formatMB(clMB)}</span>
           </div>
           <div class="db-stat-card" style="--db-accent: var(--purple);">
             <span class="db-stat-label">SEASONS</span>
@@ -3368,7 +3963,7 @@
               <span class="code-badge" style="--card-accent:${getCategoryAccent(item.category)}">${item.code}</span>
               <div>
                 <div class="az-title">${item.title}</div>
-                <div style="font-size:10px; color:var(--text-muted);">${item.featuredGadget.toUpperCase()}</div>
+                <div style="font-size:10px; color:var(--text-muted);">${(item.featuredGadget || "").toUpperCase()}</div>
               </div>
               <div class="az-meta">
                 <div style="color:#fff;">${getFooterLabel(item)}</div>
@@ -3430,7 +4025,7 @@
     /* ============================================================
        6. TOUCHSCREEN SWIPE GESTURES (TABS, SIDEBAR & A-Z PAGES)
     ============================================================ */
-    const TAB_ORDER = ["seasons", "movies", "specials", "search"];
+    const TAB_ORDER = ["seasons", "classic", "movies", "specials", "gadgets", "search"];
     let touchStartX = 0;
     let touchStartY = 0;
     let touchStartedInScrollable = false;
@@ -3442,7 +4037,8 @@
         !doorOverlay.classList.contains("hidden-overlay") ||
         dossierModal.classList.contains("open") ||
         schemaModal.classList.contains("open") ||
-        dbModal.classList.contains("open")
+        dbModal.classList.contains("open") ||
+        gadgetModal.classList.contains("open")
       );
     }
 
@@ -3507,6 +4103,7 @@
         dbModal.classList.remove("open");
         azModal.classList.remove("open");
         schemaModal.classList.remove("open");
+        gadgetModal.classList.remove("open");
         syncBodyScrollLock();
       }
     });
@@ -3519,6 +4116,7 @@
       initControls();
       switchTab("seasons");
       runBootConsole();
+      loadExternalDatabase();
     };
   </script>
 </body>
