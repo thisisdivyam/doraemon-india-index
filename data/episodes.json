@@ -1,0 +1,39 @@
+
+[
+  {
+    "code": "EP-001",
+    "season": "S1",
+    "title": "The Anywhere Door Adventure",
+    "duration": "22m",
+    "fileSize": "450 MB",
+    "featuredGadget": "Anywhere Door",
+    "characters": [
+      "Doraemon",
+      "Nobita",
+      "Shizuka"
+    ],
+    "tags": [
+      "Adventure",
+      "Comedy"
+    ],
+    "plot": "Nobita discovers an exciting new use for the Anywhere Door.",
+    "subparts": [
+      {
+        "label": "SuPa 1",
+        "title": "The First Adventure",
+        "plot": "Nobita uses the Anywhere Door for an adventure.",
+        "screenshots": [
+          "screenshots/S1/EP-001-1a.jpg"
+        ]
+      },
+      {
+        "label": "SuPa 2",
+        "title": "The Second Adventure",
+        "plot": "The adventure continues with an unexpected twist.",
+        "screenshots": [
+          "screenshots/S1/EP-001-2a.jpg"
+        ]
+      }
+    ]
+  }
+]
